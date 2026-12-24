@@ -17,8 +17,8 @@
     <td width="50%" valign="top">
       <h3>Deep Well</h3>
       <p>One miner, one shaft, a long way down. Shore up the roof, keep the lamps lit, and find out what the rock is holding back.</p>
-      <p><b>Still digging</b></p>
-      <p><sub>Not playable yet. A link goes here when it is.</sub></p>
+      <p><a href="https://noblehousestudios.itch.io/deep-well"><b>Play it in your browser</b></a></p>
+      <p><sub>Free. An early prototype.</sub></p>
     </td>
   </tr>
 </table>
