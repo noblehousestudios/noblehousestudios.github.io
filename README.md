@@ -26,7 +26,7 @@
 <details>
 <summary>Changing this page</summary>
 
-It is plain HTML and CSS with no build step, served by GitHub Pages from `main`. Each game is one `<article class="game">` in `index.html`.
+It is plain HTML and CSS with no build step, published to GitHub Pages on every push to `main`. Each game is one `<article class="game">` in `index.html`.
 
 The pixel art comes from `art/draw.py` (`pip install pillow`, then `python3 art/draw.py`). `img/logo.png` is the studio logo and is not generated. The fonts are Pixelify Sans and Nunito, under the licenses in `fonts/`.
 
