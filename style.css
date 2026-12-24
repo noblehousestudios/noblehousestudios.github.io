@@ -17,7 +17,7 @@ a { color: inherit; }
 a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 
 /* Outside, at dusk */
-header { position: relative; padding: 0 16px 44px; background: url(img/trees.png) bottom / auto calc(56 * var(--px)) repeat-x; image-rendering: pixelated; }
+header { position: relative; overflow: hidden; padding: 0 16px 44px; background: url(img/trees.png) bottom / auto calc(56 * var(--px)) repeat-x; image-rendering: pixelated; }
 header::before {
   content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 4px; color: var(--cream);
   box-shadow: 6vw 60px, 13vw 190px #7c6aa8, 19vw 110px #7c6aa8, 24vw 34px, 29vw 220px, 33vw 90px #7c6aa8,
@@ -27,6 +27,11 @@ header::before {
 .logo { display: block; position: relative; width: min(400px, 88vw); aspect-ratio: 1; margin: -24px auto 0; background: url(img/logo-animated.png) 0 0 / 800% 100%; mix-blend-mode: lighten; animation: logo 2.4s steps(8) infinite; }
 /* the sunset breathing behind the house */
 h1 { position: relative; }
+.sky { position: absolute; inset: 0; pointer-events: none; }
+.star, .cloud { position: absolute; display: block; }
+/* a pixel that flares into a four-point sparkle */
+.star { width: var(--px); height: var(--px); background: var(--cream); box-shadow: 0 calc(-1 * var(--px)) var(--gold), 0 var(--px) var(--gold), calc(-1 * var(--px)) 0 var(--gold), var(--px) 0 var(--gold), 0 calc(-2 * var(--px)) #feebc766, 0 calc(2 * var(--px)) #feebc766, calc(-2 * var(--px)) 0 #feebc766, calc(2 * var(--px)) 0 #feebc766; animation: sparkle 3.8s ease-in-out infinite; }
+.cloud { left: 0; width: calc(64px * var(--size)); height: calc(16px * var(--size)); background: url(img/cloud.png) 0 0 / 100% 100%; image-rendering: pixelated; opacity: .75; translate: -100% 0; animation: sail linear infinite; }
 h1::before { content: ""; position: absolute; left: 50%; top: 40%; width: min(440px, 100vw); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, #f2606a38, #7c4aa51f 60%, transparent); animation: breathe 6s ease-in-out infinite alternate; pointer-events: none; }
 /* fireflies over the treeline */
 header::after { content: ""; position: absolute; left: 0; bottom: 70px; width: 3px; height: 3px; background: var(--gold); box-shadow: 8vw 0 var(--gold), 17vw 34px var(--gold), 31vw -12px var(--gold), 68vw 22px var(--gold), 81vw -18px var(--gold), 93vw 12px var(--gold); animation: drift 9s ease-in-out infinite alternate, glimmer 3.5s ease-in-out infinite alternate; }
@@ -58,6 +63,8 @@ footer a { padding-block: 10px; text-underline-offset: 4px; }
 
 @keyframes fire { to { background-position: 133.333% 0; } }
 @keyframes twinkle { to { opacity: .35; } }
+@keyframes sparkle { 0%, 55%, 100% { opacity: .15; scale: .4; } 75% { opacity: 1; scale: 1.15; } }
+@keyframes sail { from { translate: -100% 0; } to { translate: 100vw 0; } }
 @keyframes logo { to { background-position: 114.2857% 0; } }
 @keyframes breathe { from { opacity: .55; scale: .96; } to { opacity: 1; scale: 1.04; } }
 @keyframes drift { to { translate: 18px -14px; } }
@@ -78,4 +85,4 @@ footer a { padding-block: 10px; text-underline-offset: 4px; }
   .game { margin-bottom: 44px; }
   .hearth { order: 3; margin-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .hearth, .logo, h1::before, header::before, header::after, main::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hearth, .logo, h1::before, header::before, header::after, main::before, .star, .cloud { animation: none; } .star { opacity: .6; scale: .6; } .cloud { display: none; } }

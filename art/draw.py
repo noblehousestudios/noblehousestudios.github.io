@@ -305,6 +305,19 @@ def treeline(w=320, h=56):
     return im
 
 
+def night_cloud(w=64, h=16):
+    """A dim cloud for the sky outside, catching a little light on top."""
+    im, d = canvas(w, h)
+    lumps = ((0, 9, 63, 13), (6, 6, 30, 9), (20, 3, 42, 9), (36, 6, 56, 9), (12, 13, 48, 14))
+    for x0, y0, x1, y1 in lumps:
+        d.rectangle((x0, y0, x1, y1), fill=INDIGO)
+    for x0, y0, x1, _ in lumps[:4]:
+        for x in range(x0, x1 + 1):
+            if im.getpixel((x, y0 - 1))[3] == 0:
+                d.point((x, y0), fill="#56347f")
+    return im
+
+
 def wall(n=32):
     im, d = canvas(n, n, PLUM)
     for x, y in ((7, 7), (23, 23)):
@@ -350,6 +363,7 @@ def banner(logo):
 
 if __name__ == "__main__":
     logo = Image.open(OUT / "logo.png").convert("RGB")
+    night_cloud().save(OUT / "cloud.png")
     snap(skies()).convert("RGB").save(OUT / "tame-the-skies.png"); snap(well()).convert("RGB").save(OUT / "deep-well.png")
     frames = [snap(hearth(i)) for i in range(4)]
     sheet, _ = canvas(128 * 4, 127)
