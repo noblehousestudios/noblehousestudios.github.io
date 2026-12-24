@@ -2,23 +2,23 @@
   <a href="https://noblehousestudios.github.io"><img src="img/banner.png" alt="Noble House Studios: the house at dusk, with a rocket launch on one side and a lamplit mine on the other" width="100%"></a>
 </p>
 
-<h2 align="center">Come in, the fire's going.</h2>
+<h2 align="center">Our games</h2>
 
-<p align="center">Pick a game and stay a while, or <a href="https://noblehousestudios.github.io">visit the house</a>.</p>
+<p align="center">Play them here or on <a href="https://noblehousestudios.github.io">our site</a>.</p>
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <h3>Tame the Skies</h3>
-      <p>Start with one mine and a solar array. Build up to a launch pad, then keep going until you're rewriting the laws of physics.</p>
+      <p>A building game that starts with one mine and a few solar panels and works up to rocket launches and stranger science.</p>
       <p><a href="https://tame-the-skies.onrender.com"><b>Play it in your browser</b></a></p>
-      <p><sub>Free. The first visit can take a minute to wake up.</sub></p>
+      <p><sub>Free. The first load can take a minute.</sub></p>
     </td>
     <td width="50%" valign="top">
       <h3>Deep Well</h3>
-      <p>One miner, one shaft, a long way down. Shore up the roof, keep the lamps lit, and find out what the rock is holding back.</p>
+      <p>A mining game seen in cross-section. Dig down, prop up your tunnels before they cave in, and keep the lights on.</p>
       <p><a href="https://noblehousestudios.itch.io/deep-well"><b>Play it in your browser</b></a></p>
-      <p><sub>Free. An early prototype.</sub></p>
+      <p><sub>Free. Still an early prototype.</sub></p>
     </td>
   </tr>
 </table>
