@@ -8,6 +8,85 @@ NIGHT, CREAM, GOLD, ORANGE = "#01030e", "#feebc7", "#ffd976", "#fb9a4b"
 CORAL, ROSE, PURPLE, INDIGO, PLUM = "#f2606a", "#b83a8c", "#7c4aa5", "#3b2a6b", "#1c1236"
 
 
+# The whole page is painted from the logo's dusk: a night-to-cream ramp plus three in-between shades.
+PALETTE = [NIGHT, "#0f0a26", PLUM, INDIGO, "#56347f", PURPLE, "#a58fd0", "#4a2038", "#7d2f5c", ROSE, "#a8524c", CORAL, ORANGE, GOLD, CREAM]
+
+
+def nearest(c):
+    """Closest palette color, weighted roughly the way eyes judge difference."""
+    def distance(p):
+        q = rgb(p)
+        mean = (c[0] + q[0]) / 2
+        r, g, b = (c[n] - q[n] for n in range(3))
+        return (2 + mean / 256) * r * r + 4 * g * g + (2 + (255 - mean) / 256) * b * b
+    return rgb(min(PALETTE, key=distance))
+
+
+def snap(im):
+    """Repaint a picture using only PALETTE, keeping its transparency."""
+    im = im.convert("RGBA")
+    seen = {}
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if (r, g, b) not in seen:
+                seen[r, g, b] = nearest((r, g, b))
+            px[x, y] = seen[r, g, b] + (a,)
+    return im
+
+
+FRAMES = 8
+
+
+def logo_frames(logo):
+    """The logo with its flag flying, clouds drifting and windows flickering."""
+    base = snap(logo)
+    night, cream, gold = rgb(NIGHT), rgb(CREAM), rgb(GOLD)
+    px = base.load()
+
+    def lift(box, wanted):
+        """Cut the pixels of one color out of a box, returning them."""
+        return [(x, y) for y in range(box[1], box[3]) for x in range(box[0], box[2]) if px[x, y][:3] in wanted]
+
+    clouds = [lift((90, 118, 185, 165), {cream}), lift((300, 138, 395, 185), {cream})]
+    flag = lift((232, 72, 280, 108), {rgb(CORAL), rgb(ROSE), rgb("#7d2f5c")})
+    windows = lift((180, 130, 290, 215), {gold, cream})
+
+    def behind(x, y):
+        """What the sky or sun looks like where something has been lifted away."""
+        if math.hypot(x - 230, y - 199) > 128:
+            return night + (255,)
+        return px[186, y]
+
+    empty = base.copy()
+    ep = empty.load()
+    # include the soft fringe around each cloud, or it stays behind as specks
+    fringe = {(x + dx, y + dy) for c in clouds for x, y in c for dx in range(-3, 4) for dy in range(-3, 4)}
+    fringe = [(x, y) for x, y in fringe if y > 100 and math.hypot(x - 230, y - 199) > 100]
+    for x, y in [p for c in clouds for p in c] + fringe + flag:
+        ep[x, y] = behind(x, y)
+
+    frames = []
+    for i in range(FRAMES):
+        f = empty.copy()
+        fp = f.load()
+        turn = math.tau * i / FRAMES
+        for x, y in flag:
+            # the pole side stays put; the free end ripples
+            wave = round(3 * math.sin(turn - (x - 232) / 7) * min(1, max(0, (x - 236) / 20)))
+            fp[x, y + wave] = px[x, y]
+        for n, cloud_px in enumerate(clouds):
+            drift = round(5 * math.sin(turn + n * math.pi))
+            for x, y in cloud_px:
+                fp[x + drift, y] = px[x, y]
+        if i in (3, 6):
+            for x, y in windows:
+                fp[x, y] = rgb(ORANGE if i == 6 and y > 185 else GOLD) + (255,)
+        frames.append(f)
+    return frames
+
+
 def canvas(w, h, fill=(0, 0, 0, 0)):
     im = Image.new("RGBA", (w, h), fill)
     return im, ImageDraw.Draw(im)
@@ -121,8 +200,7 @@ def well(w=176, h=132):
                 d.rectangle((x, y, x + 1, y + 1), fill=c); d.point((x, y), fill=s)
     lamps = [(48, 45), (128, 65), (56, 87), (122, 108), (87, 36)]
     for x, y in lamps:
-        glow(im, x, y + 3, 27, ORANGE, .62, dug)
-        glow(im, x, y + 3, 22, ORANGE, .2)
+        glow(im, x, y + 3, 24, ORANGE, .42, dug)
     wood, light = "#7a4a30", "#b87848"
     for a, b, c, e in rooms[1:]:
         d.line((a, b, c, b), fill=light); d.line((a, b + 1, c, b + 1), fill=wood)
@@ -228,23 +306,22 @@ def treeline(w=320, h=56):
 
 
 def wall(n=32):
-    im, d = canvas(n, n, "#38204f")
-    d.rectangle((0, 0, 15, n), fill="#3c2354")
+    im, d = canvas(n, n, PLUM)
     for x, y in ((7, 7), (23, 23)):
-        d.polygon((x - 3, y, x, y - 3, x + 3, y, x, y + 3), fill="#4a2d66"); d.point((x, y), fill="#6d468c")
+        d.polygon((x - 3, y, x, y - 3, x + 3, y, x, y + 3), fill=INDIGO); d.point((x, y), fill="#56347f")
     return im
 
 
 def floor(w=128, h=32):
-    im, d = canvas(w, h, "#6b3a32"); rnd = random.Random(3)
+    im, d = canvas(w, h, "#4a2038"); rnd = random.Random(3)
     for r in range(4):
         y = r * 8
-        d.rectangle((0, y, w, y + 7), fill=("#7a4434", "#713e33")[r % 2]); d.line((0, y, w, y), fill="#96573e"); d.line((0, y + 7, w, y + 7), fill="#4a2528")
+        d.rectangle((0, y, w, y + 7), fill=("#4a2038", "#4a2038")[r % 2]); d.line((0, y, w, y), fill="#7d2f5c"); d.line((0, y + 7, w, y + 7), fill="#1c1236")
         x = 20 + r * 29 % 60
         for xx in (x, x + 64):
-            d.line((xx % w, y, xx % w, y + 7), fill="#4a2528")
+            d.line((xx % w, y, xx % w, y + 7), fill="#1c1236")
         for _ in range(6):
-            a = rnd.randrange(w); d.line((a, y + 4, a + 7, y + 4), fill="#653630")
+            a = rnd.randrange(w); d.line((a, y + 4, a + 7, y + 4), fill="#7d2f5c")
     return im
 
 
@@ -273,11 +350,16 @@ def banner(logo):
 
 if __name__ == "__main__":
     logo = Image.open(OUT / "logo.png").convert("RGB")
-    skies().convert("RGB").save(OUT / "tame-the-skies.png"); well().convert("RGB").save(OUT / "deep-well.png")
-    frames = [hearth(i) for i in range(4)]
+    snap(skies()).convert("RGB").save(OUT / "tame-the-skies.png"); snap(well()).convert("RGB").save(OUT / "deep-well.png")
+    frames = [snap(hearth(i)) for i in range(4)]
     sheet, _ = canvas(128 * 4, 127)
     for i, f in enumerate(frames):
         sheet.paste(f, (128 * i, 0))
-    sheet.save(OUT / "hearth.png"); treeline().save(OUT / "trees.png"); wall().save(OUT / "wall.png"); floor().save(OUT / "floor.png")
-    banner(logo).save(OUT / "banner.png")
-    logo.crop((130, 90, 330, 290)).resize((180, 180), Image.LANCZOS).save(OUT / "icon.png")
+    sheet.save(OUT / "hearth.png"); snap(treeline()).save(OUT / "trees.png"); snap(wall()).save(OUT / "wall.png"); snap(floor()).save(OUT / "floor.png")
+    strip, _ = canvas(logo.width * FRAMES, logo.height)
+    for i, f in enumerate(logo_frames(logo)):
+        strip.paste(f, (logo.width * i, 0))
+    strip.convert("RGB").save(OUT / "logo-animated.png", optimize=True)
+    still = snap(logo).convert("RGB")
+    snap(banner(still)).convert("RGB").save(OUT / "banner.png")
+    still.crop((130, 90, 330, 290)).resize((180, 180), Image.NEAREST).save(OUT / "icon.png")

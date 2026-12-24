@@ -28,6 +28,6 @@
 
 It is plain HTML and CSS with no build step, published to GitHub Pages on every push to `main`. Each game is one `<article class="game">` in `index.html`.
 
-The pixel art comes from `art/draw.py` (`pip install pillow`, then `python3 art/draw.py`). `img/logo.png` is the studio logo and is not generated. The fonts are Pixelify Sans and Nunito, under the licenses in `fonts/`.
+The pixel art comes from `art/draw.py` (`pip install pillow`, then `python3 art/draw.py`). `img/logo.png` is the studio logo and is not generated; the script builds the animated version from it. Every picture uses only the colors in `PALETTE`. The fonts are Pixelify Sans and Nunito, under the licenses in `fonts/`.
 
 </details>
