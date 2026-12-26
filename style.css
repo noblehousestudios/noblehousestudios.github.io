@@ -40,13 +40,17 @@ header::after { content: ""; position: absolute; left: 0; bottom: 70px; width: 3
 main { position: relative; background: url(img/wall.png) center top / calc(32 * var(--px)); image-rendering: pixelated; border-top: 12px solid var(--wood); box-shadow: inset 0 3px var(--wood-dark); padding: 36px max(4vw, 16px) 0; }
 main::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 75% at 50% 78%, #fb9a4b4d, transparent); pointer-events: none; animation: firelight 2.6s ease-in-out infinite alternate; }
 main::after { content: ""; position: absolute; inset: auto 0 0; height: 96px; background: url(img/floor.png) center top / auto 96px; border-top: 9px solid var(--wood-dark); }
-.hello { grid-area: 1 / 2; padding-top: 28px; text-align: center; }
+.hello { grid-column: 1 / -1; padding-bottom: 32px; text-align: center; }
 h2 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.05; font-weight: 600; }
 .hello p { font-size: 19px; margin-top: 8px; }
-.room { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 384px minmax(0, 1fr); gap: 0 clamp(16px, 2.6vw, 40px); }
-.hearth { grid-area: 1 / 2; width: calc(128 * var(--px)); height: calc(127 * var(--px)); align-self: end; justify-self: center; margin-bottom: 39px; background: url(img/hearth.png) 0 0 / 400% 100%; animation: fire .72s steps(4) infinite; }
+.room { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(16px, 2.6vw, 40px); }
+/* The hearth has the row under the pictures, with something to sit in and something to read. */
+.fireside { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(24px, 5vw, 72px); margin-top: 44px; }
+.armchair, .bookcase { flex: none; margin-bottom: 57px; background: 0 0 / 100% 100%; }
+.armchair { width: calc(72 * var(--px)); height: calc(64 * var(--px)); background-image: url(img/armchair.png); }
+.bookcase { width: calc(60 * var(--px)); height: calc(92 * var(--px)); background-image: url(img/bookcase.png); }
+.hearth { flex: none; width: calc(128 * var(--px)); height: calc(127 * var(--px)); margin-bottom: 39px; background: url(img/hearth.png) 0 0 / 400% 100%; animation: fire .72s steps(4) infinite; }
 
-.game { grid-row: 1; padding-bottom: 136px; }
 .frame { display: block; border: 6px solid var(--wood); outline: 3px solid var(--wood-dark); box-shadow: inset 0 0 0 3px var(--wood-dark), 0 -3px 0 3px var(--wood-light), 9px 12px 0 3px #1c123680; background: var(--wood-dark); padding: 3px; margin: 3px; }
 .frame img { width: 100%; height: auto; }
 a.frame:hover { border-color: var(--wood-light); }
@@ -71,18 +75,20 @@ footer a { padding-block: 10px; text-underline-offset: 4px; }
 @keyframes glimmer { from { opacity: .1; } to { opacity: .8; } }
 @keyframes firelight { from { opacity: .72; } to { opacity: 1; } }
 
+/* Two and two: the third game sits beside the fire. */
 @media (max-width: 1080px) {
-  .room { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hello { grid-area: 1 / 1 / auto / -1; padding: 0 0 28px; }
-  .game { grid-row: 2; padding-bottom: 0; }
-  .hearth { grid-area: 3 / 1 / auto / -1; margin-top: 36px; }
+  .room { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+  .hello { padding-bottom: 0; margin-bottom: -16px; }
+  .game:nth-of-type(3) { padding-bottom: 136px; }
+  .fireside { grid-column: auto; align-self: end; margin-top: 0; }
+  .armchair, .bookcase { display: none; }
 }
-@media (max-width: 620px) {
+@media (max-width: 860px) {
   :root { --px: 2.5px; }
+}
+@media (max-width: 720px) {
   header { padding-bottom: 32px; }
-  .room { grid-template-columns: minmax(0, 1fr); }
-  .hello, .game, .hearth { grid-area: auto; }
-  .game { margin-bottom: 44px; }
-  .hearth { order: 3; margin-top: 0; }
+  .room { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+  .game:nth-of-type(3) { padding-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .hearth, .logo, h1::before, header::before, header::after, main::before, .star, .cloud { animation: none; } .star { opacity: .6; scale: .6; } .cloud { display: none; } }

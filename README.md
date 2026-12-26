@@ -8,17 +8,23 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <h3>Tame the Skies</h3>
       <p>A building game that starts with one mine and a few solar panels and works up to rocket launches and stranger science.</p>
       <p><a href="https://tame-the-skies.onrender.com"><b>Play it in your browser</b></a></p>
       <p><sub>Free. The first load can take a minute.</sub></p>
     </td>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <h3>Deep Well</h3>
       <p>A mining game seen in cross-section. Dig down, prop up your tunnels before they cave in, and keep the lights on.</p>
       <p><a href="https://noblehousestudios.itch.io/deep-well"><b>Play it in your browser</b></a></p>
       <p><sub>Free. Still an early prototype.</sub></p>
+    </td>
+    <td width="33%" valign="top">
+      <h3>Chaos Guardians</h3>
+      <p>A management game about an underground hold and the monsters who live in it. They guard a seal. Knights, and later corporations, keep trying to rescue the world from them.</p>
+      <p><a href="https://noblehousestudios.itch.io/chaos-guardians"><b>Play it in your browser</b></a></p>
+      <p><sub>Free. One campaign runs through six ages.</sub></p>
     </td>
   </tr>
 </table>

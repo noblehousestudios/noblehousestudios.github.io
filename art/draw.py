@@ -238,6 +238,133 @@ def well(w=176, h=132):
     return im
 
 
+def guardians(w=176, h=132):
+    im, d = canvas(w, h, PLUM); rnd = random.Random(12)
+    # cut stone, darker toward the ceiling
+    for r, y in enumerate(range(0, 108, 9)):
+        for x in range(-(r % 2) * 9, w, 18):
+            c = rnd.choice((INDIGO, INDIGO, "#56347f") if y > 45 else (PLUM, INDIGO))
+            d.rectangle((x, y, x + 16, y + 7), fill=c)
+    # the seal: a lit plate in a ring of twelve stones
+    cx, cy = 114, 56
+    glow(im, cx, cy, 64, ROSE, .5)
+    d.ellipse((cx - 47, cy - 47, cx + 47, cy + 47), fill=NIGHT)
+    for i in range(12):
+        c = ("#a58fd0", PURPLE)[i % 2] if i in (0, 1, 8, 9, 10, 11) else (PURPLE, "#56347f")[i % 2]
+        d.pieslice((cx - 45, cy - 45, cx + 45, cy + 45), i * 30 - 86, i * 30 - 64, fill=c)
+    d.ellipse((cx - 33, cy - 33, cx + 33, cy + 33), fill=NIGHT); d.ellipse((cx - 31, cy - 31, cx + 31, cy + 31), fill=ORANGE)
+    d.ellipse((cx - 28, cy - 28, cx + 28, cy + 28), fill=GOLD)
+    # the crack that needs watching
+    d.line((cx + 22, cy - 20, cx + 28, cy - 27, cx + 27, cy - 33, cx + 35, cy - 41), fill=GOLD, width=2)
+    # floor slabs, lit by the seal
+    d.rectangle((0, 106, w, h), fill=INDIGO); d.line((0, 106, w, 106), fill=PURPLE)
+    for y in (113, 122):
+        d.line((0, y, w, y), fill=PLUM)
+    for x in range(-60, w + 60, 24):
+        d.line((88 + (x - 88) * .8, 106, 88 + (x - 88) * 1.25, h), fill=PLUM)
+    lit = lambda i, j: j > 106 and (i - cx) ** 2 / 3600 + (j - 108) ** 2 / 260 < 1
+    glow(im, cx, 110, 58, ORANGE, .5, lit)
+    # the way in from the surface, with sunset behind the visitors
+    d.rectangle((3, 50, 47, 107), fill="#4a2038"); d.pieslice((3, 28, 47, 72), 180, 360, fill="#4a2038")
+    for a in range(180, 361, 30):
+        d.line((25, 50, 25 + 22 * math.cos(math.radians(a)), 50 + 22 * math.sin(math.radians(a))), fill=PLUM)
+    door = lambda i, j: 9 <= i <= 41 and j <= 106 and (j >= 50 or math.hypot(i - 25, j - 50) <= 16)
+    px = im.load()
+    for j in range(32, 107):
+        for i in range(7, 44):
+            if door(i, j):
+                px[i, j] = rgb(ROSE if j < 46 else CORAL if j < 64 else ORANGE if j < 84 else GOLD) + (255,)
+    d.polygon((9, 106, 9, 92, 20, 88, 30, 91, 41, 87, 41, 106), fill="#7d2f5c")
+    # two knights: one with a torch, one with a banner and second thoughts
+    for x, tall in ((17, 0), (32, 3)):
+        y = 107 - 27 + tall
+        d.rectangle((x - 4, y + 9, x + 4, 101), fill=NIGHT); d.rectangle((x - 4, 101, x - 2, 107), fill=NIGHT); d.rectangle((x + 2, 101, x + 4, 107), fill=NIGHT)
+        d.rectangle((x - 3, y, x + 3, y + 7), fill=NIGHT); d.line((x, y + 3, x + 3, y + 3), fill=GOLD)
+        d.line((x, y - 4, x - 3, y - 1), fill=CORAL, width=2)
+    d.line((38, 80, 38, 98), fill=NIGHT); d.rectangle((36, 76, 40, 80), fill=ORANGE); d.rectangle((37, 73, 39, 79), fill=CREAM); d.point((38, 71), fill=GOLD)
+    d.polygon((10, 88, 21, 88, 21, 96, 15, 101, 10, 96), fill="#a58fd0"); d.line((15, 90, 15, 97), fill=CORAL); d.line((12, 93, 18, 93), fill=CORAL)
+    d.line((10, 60, 10, 106), fill=NIGHT); d.polygon((11, 60, 22, 63, 11, 68), fill="#7d2f5c")
+    # the big guardian, between them and it
+    dark, mid, hi = "#0f0a26", "#56347f", PURPLE
+    for k in (-1, 1):
+        at = lambda *p: [(cx + k * a, b) for a, b in p]
+        d.polygon(at((5, 112), (18, 112), (17, 92), (6, 90)), fill=dark)
+        d.polygon(at((14, 58), (27, 63), (33, 80), (31, 101), (22, 102), (21, 84), (12, 74)), fill=dark)
+        d.polygon(at((15, 60), (25, 65), (31, 80), (29, 95), (24, 95), (23, 80), (14, 72)), fill=mid if k > 0 else hi)
+        d.rectangle(sorted_box(cx + k * 22, 95, cx + k * 31, 101), fill=mid if k > 0 else hi)
+        for t in (22, 26, 30):
+            d.line((cx + k * t, 101, cx + k * t, 104), fill=CREAM)
+        for t in (7, 11, 15):
+            d.line((cx + k * t, 112, cx + k * t, 113), fill=CREAM)
+        d.polygon(at((9, 42), (18, 39), (23, 27), (26, 36), (22, 46), (11, 50)), fill=CREAM); d.line([*at((11, 49), (21, 45), (25, 37))], fill="#a58fd0")
+    d.polygon((cx - 17, 58, cx + 17, 58, cx + 20, 80, cx + 15, 100, cx - 15, 100, cx - 20, 80), fill=mid)
+    d.polygon((cx - 17, 58, cx - 6, 58, cx - 9, 100, cx - 15, 100, cx - 20, 80), fill=hi)
+    d.polygon((cx - 9, 72, cx + 9, 72, cx + 7, 96, cx - 7, 96), fill="#7d2f5c")
+    for y in (78, 84, 90):
+        d.line((cx - 7, y, cx + 7, y), fill="#4a2038")
+    d.polygon((cx - 13, 44, cx - 7, 37, cx + 7, 37, cx + 13, 44, cx + 11, 60, cx + 5, 66, cx - 5, 66, cx - 11, 60), fill=mid)
+    d.polygon((cx - 13, 44, cx - 7, 37, cx, 37, cx - 3, 66, cx - 5, 66, cx - 11, 60), fill=hi)
+    d.line((cx - 9, 47, cx - 3, 50), fill=dark, width=2); d.line((cx + 9, 47, cx + 3, 50), fill=dark, width=2)
+    d.rectangle((cx - 8, 50, cx - 4, 52), fill=GOLD); d.rectangle((cx + 4, 50, cx + 8, 52), fill=GOLD); d.point((cx - 6, 51), fill=dark); d.point((cx + 5, 51), fill=dark)
+    d.line((cx - 6, 60, cx + 6, 60), fill=dark); d.point((cx - 5, 59), fill=CREAM); d.point((cx + 5, 59), fill=CREAM)
+    # a small one with its hair alight, already shouting
+    ex, ey = 66, 113
+    glow(im, ex, ey - 16, 15, ORANGE, .45)
+    d.polygon((ex - 6, ey - 17, ex - 7, ey - 25, ex - 3, ey - 21, ex, ey - 31, ex + 2, ey - 22, ex + 6, ey - 27, ex + 6, ey - 17), fill=CORAL)
+    d.polygon((ex - 4, ey - 17, ex - 3, ey - 20, ex, ey - 26, ex + 2, ey - 20, ex + 4, ey - 17), fill=GOLD)
+    d.rectangle((ex - 6, ey - 17, ex + 6, ey - 8), fill=NIGHT); d.rectangle((ex - 4, ey - 8, ex + 3, ey - 3), fill=NIGHT); d.rectangle((ex - 4, ey - 3, ex - 3, ey), fill=NIGHT); d.rectangle((ex + 2, ey - 3, ex + 3, ey), fill=NIGHT)
+    d.rectangle((ex - 5, ey - 15, ex - 3, ey - 13), fill=GOLD); d.rectangle((ex + 1, ey - 15, ex + 3, ey - 13), fill=GOLD); d.line((ex - 4, ey - 10, ex + 2, ey - 10), fill=ORANGE)
+    d.line((ex - 5, ey - 7, ex - 10, ey - 12), fill=NIGHT, width=2); d.line((ex + 4, ey - 7, ex + 8, ey - 4), fill=NIGHT, width=2)
+    # lamps on chains
+    for x in (60, 166):
+        glow(im, x, 26, 15, ORANGE, .45); d.line((x, 0, x, 20), fill=NIGHT); d.rectangle((x - 3, 21, x + 3, 29), fill=NIGHT); d.rectangle((x - 1, 23, x + 1, 27), fill=CREAM)
+    # what the last party left behind
+    d.rectangle((151, 111, 157, 115), fill=CREAM); d.point((152, 113), fill=NIGHT); d.point((155, 113), fill=NIGHT); d.line((152, 116, 156, 116), fill=CREAM)
+    d.line((160, 117, 169, 108), fill="#a58fd0"); d.line((160, 113, 164, 117), fill=GOLD)
+    return im
+
+
+def sorted_box(x0, y0, x1, y1):
+    return min(x0, x1), y0, max(x0, x1), y1
+
+
+def armchair(w=72, h=64):
+    """Stands left of the fire, turned toward it."""
+    im, d = canvas(w, h)
+    d.rectangle((10, 57, 14, 63), fill=NIGHT); d.rectangle((52, 57, 56, 63), fill=NIGHT)
+    d.rounded_rectangle((6, 2, 34, 56), 7, fill="#7d2f5c"); d.rounded_rectangle((12, 6, 38, 50), 6, fill=ROSE)
+    for x, y in ((20, 14), (29, 14), (24, 23), (20, 32), (30, 32)):
+        d.point((x, y), fill=GOLD)
+    d.rectangle((14, 40, 58, 49), fill=CORAL); d.line((14, 40, 58, 40), fill=ORANGE)
+    d.rounded_rectangle((8, 32, 62, 40), 3, fill=ROSE); d.line((11, 32, 60, 32), fill=CORAL)
+    d.rectangle((8, 41, 60, 57), fill="#7d2f5c"); d.line((8, 57, 60, 57), fill="#4a2038"); d.rectangle((57, 36, 62, 57), fill="#a8524c"); d.line((62, 36, 62, 57), fill=ORANGE)
+    # a blanket over the arm
+    d.polygon((26, 30, 42, 30, 42, 50, 26, 50), fill=PURPLE)
+    for y in (34, 40, 46):
+        d.line((26, y, 42, y), fill="#a58fd0")
+    for x in range(26, 43, 3):
+        d.line((x, 51, x, 52), fill="#a58fd0")
+    return im
+
+
+def bookcase(w=60, h=92):
+    """Stands right of the fire."""
+    im, d = canvas(w, h); rnd = random.Random(21)
+    d.rectangle((2, 4, 57, 91), fill="#4a2038"); d.rectangle((0, 2, 59, 6), fill="#7d2f5c"); d.line((0, 2, 59, 2), fill=CORAL)
+    for n, y in enumerate((9, 30, 51, 72)):
+        d.rectangle((6, y, 53, y + 17), fill=PLUM); d.rectangle((4, y + 17, 55, y + 19), fill="#7d2f5c"); d.line((4, y + 17, 55, y + 17), fill="#a8524c")
+        x = 7
+        while x < (34 if n in (0, 2) else 50):
+            wide, tall = rnd.randrange(2, 5), rnd.randrange(10, 15)
+            c = rnd.choice(("#7d2f5c", PURPLE, INDIGO, "#a8524c", ROSE, "#56347f", ORANGE))
+            d.rectangle((x, y + 17 - tall, x + wide - 1, y + 16), fill=c); d.line((x, y + 19 - tall, x + wide - 1, y + 19 - tall), fill=GOLD if rnd.random() < .4 else "#4a2038")
+            x += wide + (rnd.random() < .25)
+    # a skull with a candle, and a globe
+    d.rectangle((42, 18, 49, 23), fill=CREAM); d.rectangle((43, 24, 48, 25), fill=CREAM); d.point((44, 21), fill=NIGHT); d.point((47, 21), fill=NIGHT); d.rectangle((45, 14, 46, 17), fill="#a58fd0"); d.point((45, 12), fill=GOLD); d.point((45, 13), fill=ORANGE)
+    d.ellipse((40, 53, 49, 62), fill=PURPLE); d.line((42, 57, 46, 56), fill=GOLD); d.line((44, 60, 47, 60), fill=GOLD); d.line((42, 65, 47, 65), fill=GOLD); d.line((45, 63, 45, 65), fill=GOLD)
+    return im
+
+
 def hearth(frame, w=128, h=136):
     im, d = canvas(w, h)
     # chimney breast
@@ -263,6 +390,7 @@ def hearth(frame, w=128, h=136):
     # one keepsake from each game, and candles
     d.rectangle((16, 34, 20, 44), fill=CREAM); d.polygon((16, 33, 20, 33, 18, 28), fill=CORAL); d.polygon((14, 45, 16, 39, 16, 45), fill=CORAL); d.polygon((22, 45, 20, 39, 20, 45), fill=CORAL)
     d.rectangle((106, 36, 114, 45), fill="#3a2a30"); d.rectangle((108, 37, 112, 43), fill=GOLD if frame % 2 else "#ffe9a8"); d.arc((106, 29, 114, 39), 180, 360, fill="#c0a090")
+    d.rectangle((36, 41, 42, 45), fill=ROSE); d.rectangle((37, 36, 41, 40), fill=ROSE); d.line((35, 33, 35, 36), fill=CREAM); d.line((43, 33, 43, 36), fill=CREAM); d.point((36, 37), fill=CREAM); d.point((42, 37), fill=CREAM); d.point((38, 38), fill=GOLD); d.point((40, 38), fill=GOLD)
     for x, k in ((30, 0), (95, 1)):
         d.rectangle((x, 38, x + 2, 45), fill=CREAM); d.point((x + 1, 36 - (frame + k) % 2), fill=GOLD); d.point((x + 1, 37), fill=ORANGE)
     # firebox
@@ -364,7 +492,8 @@ def banner(logo):
 if __name__ == "__main__":
     logo = Image.open(OUT / "logo.png").convert("RGB")
     night_cloud().save(OUT / "cloud.png")
-    snap(skies()).convert("RGB").save(OUT / "tame-the-skies.png"); snap(well()).convert("RGB").save(OUT / "deep-well.png")
+    snap(skies()).convert("RGB").save(OUT / "tame-the-skies.png"); snap(well()).convert("RGB").save(OUT / "deep-well.png"); snap(guardians()).convert("RGB").save(OUT / "chaos-guardians.png")
+    snap(armchair()).save(OUT / "armchair.png"); snap(bookcase()).save(OUT / "bookcase.png")
     frames = [snap(hearth(i)) for i in range(4)]
     sheet, _ = canvas(128 * 4, 127)
     for i, f in enumerate(frames):
