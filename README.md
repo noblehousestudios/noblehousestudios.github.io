@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://noblehousestudios.github.io"><img src="img/banner.png" alt="Noble House Studios: the house at dusk, with a rocket launch on one side and a lamplit mine on the other" width="100%"></a>
+  <a href="https://noblehousestudios.github.io"><img src="img/banner.png" alt="Noble House Studios: the house at dusk above pictures of a rocket launch, a lamplit mine and a stone demon with a furnace in its chest" width="100%"></a>
 </p>
 
 <h2 align="center">Our games</h2>
@@ -22,9 +22,9 @@
     </td>
     <td width="33%" valign="top">
       <h3>Chaos Guardians</h3>
-      <p>A management game about an underground hold and the monsters who live in it. They guard a seal. Knights, and later corporations, keep trying to rescue the world from them.</p>
+      <p>A dark fantasy game played from the monsters' side. Break out of a demon's cells, win over rival champions, and build strongholds on the rifts to keep six old demons down. Heroes keep coming to stop you.</p>
       <p><a href="https://noblehousestudios.itch.io/chaos-guardians"><b>Play it in your browser</b></a></p>
-      <p><sub>Free. One campaign runs through six ages.</sub></p>
+      <p><sub>Free. One campaign, six ages, a demon at the end of each.</sub></p>
     </td>
   </tr>
 </table>
