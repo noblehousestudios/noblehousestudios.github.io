@@ -14,6 +14,8 @@ const ease = (t) => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
 let seed = 5;
 const rnd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * seed / 2147483647; };
 
+const loads = [], loader = new T.TextureLoader(), fetched = (url) => { const p = loader.loadAsync(url); loads.push(p); return p; };
+const boards = fetched("img/shelf-wood.webp"), lettering = document.fonts.load('700 62px "Archivo Narrow"').catch(() => {});
 const games = await (await fetch("boxes/games.json")).json();
 const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -45,8 +47,8 @@ const fill = new T.DirectionalLight("#8fa6ff", .1), hand = new T.DirectionalLigh
 scene.add(key, key.target, fill); camera.add(hand); hand.position.set(-16, 17, 2); hand.target.position.set(0, 0, -30); camera.add(hand.target);
 
 /* ---------- Materials ---------- */
-const loader = new T.TextureLoader(), sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-const picture = (url, onload) => { const t = loader.load(url, () => { onload?.(); wake(); }); t.colorSpace = T.SRGBColorSpace; t.anisotropy = sharp; return t; };
+const sharp = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+const picture = (url, onload) => { let t; loads.push(new Promise((ok) => { t = loader.load(url, () => { ok(); onload?.(); wake(); }, undefined, ok); })); t.colorSpace = T.SRGBColorSpace; t.anisotropy = sharp; return t; };
 const painted = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new T.CanvasTexture(c); t.anisotropy = sharp; return t; };
 
 // Soft random blotches, used for wear, for uneven gloss and for the grain of the board.
@@ -120,8 +122,14 @@ function carton(give, knocks) {
 }
 const cartons = [carton(.035, 2), carton(.05, 3), carton(.02, 1), carton(.045, 2)];
 
+for (const g of games) {
+  g.faces = {};
+  for (const s of ["front", "left", "right", "top"]) g.faces[s] = picture(`boxes/${g.slug}/${s}-small.webp`);
+}
+
 /* ---------- The furniture ---------- */
-const [wood, grain] = await Promise.all([0, 0].map(() => loader.loadAsync("img/shelf-wood.webp")));
+const wood = await boards, grain = wood.clone(); grain.needsUpdate = true;
+
 wood.colorSpace = T.SRGBColorSpace;
 for (const t of [wood, grain]) { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = sharp; }
 const oak = (w, h, tint, rough = .5) => {
@@ -152,16 +160,12 @@ function makeBox(game, i, at, turn, main) {
   return box;
 }
 
-for (const g of games) {
-  g.faces = {};
-  for (const s of ["front", "left", "right", "top"]) g.faces[s] = picture(`boxes/${g.slug}/${s}.webp`);
-}
-/** The back and the underside are fetched when somebody first reaches for the box. */
+/** The full-size sides, the back and the underside are fetched when somebody first reaches for the box. */
 function complete(game) {
-  if (game.faces.back) return;
-  for (const s of ["back", "bottom"]) {
-    const t = game.faces[s] = picture(`boxes/${game.slug}/${s}.webp`, () => {
-      for (const b of boxes) if (b.game === game) { const m = b.mesh.material[SIDES.indexOf(s)]; m.map = t; m.color.set("#fff"); m.needsUpdate = true; }
+  if (game.whole) return; game.whole = true;
+  for (const s of SIDES) {
+    const t = picture(`boxes/${game.slug}/${s}.webp`, () => {
+      game.faces[s] = t; for (const b of boxes) if (b.game === game) { const m = b.mesh.material[SIDES.indexOf(s)]; m.map = t; m.color.set("#fff"); m.needsUpdate = true; }
     });
   }
 }
@@ -174,7 +178,7 @@ function label(game, x, y) {
   const t = painted(640, 128, (g, w, h) => {
     g.fillStyle = "#f6ead0"; g.fillRect(0, 0, w, h);
     g.fillStyle = "#c8323c"; g.fillRect(w - 158, 0, 158, h);
-    g.textBaseline = "middle"; g.fillStyle = "#2a1626"; g.font = '600 62px "Pixelify Sans"';
+    g.textBaseline = "middle"; g.fillStyle = "#2a1626"; g.font = '700 66px "Archivo Narrow"';
     const k = Math.min(1, (w - 210) / g.measureText(game.title).width); g.save(); g.translate(26, h / 2 + 3); g.scale(k, 1); g.fillText(game.title, 0, 0); g.restore();
     g.fillStyle = "#fff3d8"; g.textAlign = "center"; g.fillText("Free", w - 79, h / 2 + 3);
   });
@@ -228,14 +232,16 @@ function build(cols, stock) {
 
 /* ---------- Window ---------- */
 let size = [0, 0], span = [44, 17];
+const frameFor = (aspect, more = 1) => { camera.aspect = aspect; camera.fov = T.MathUtils.radToDeg(2 * Math.atan(more * Math.max(span[1], span[0] / aspect) / 2 / (far - 3))); camera.updateProjectionMatrix(); };
 function resize() {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-  if (w !== size[0] || h !== size[1]) { size = [w, h]; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  if (w !== size[0] || h !== size[1]) { size = [w, h]; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false); camera.aspect = w / h; }
   const cols = w / h > 1.25 ? Math.min(4, games.length) : Math.min(2, games.length), rows = Math.ceil(games.length / cols), want = `${cols}`;
   if (want !== layout && !held) { layout = want; build(cols, cols > 2); }
   span = [cols * (cols > 2 ? 10.9 : 9.9) + (cols > 2 ? 1.5 : .3), rows * ROW + (cols > 2 ? 2.6 : 1)];
-  const half = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
-  far = Math.max(span[1] / 2 / half, span[0] / 2 / half / camera.aspect) + 3;
+  // The camera stays where it is for a layout and only its angle changes, so that the still picture in index.html lines up.
+  far = Math.max(span[1], span[0] / (cols > 2 ? 2.13 : .667)) / 2 / .2309 + 3;
+  frameFor(camera.aspect);
   camera.position.set(0, mid.y + far * .085, far); camera.lookAt(mid);
   camera.updateMatrixWorld();
   key.position.set(-span[0] * .22, mid.y + 17 + rows * 3, 50); key.target.position.set(0, mid.y - 2, 0); key.intensity = LAMP * key.position.distanceToSquared(key.target.position);
@@ -280,7 +286,7 @@ function inHand(outP, outQ) {
 }
 const hp = new T.Vector3(), hq = new T.Quaternion();
 let last = 0, asked = false;
-function wake() { if (!asked) { asked = true; requestAnimationFrame(frame); } }
+function wake() { if (!asked && stage.classList.contains("ready")) { asked = true; requestAnimationFrame(frame); } }
 
 function frame(now) {
   asked = false;
@@ -349,7 +355,7 @@ canvas.addEventListener("pointermove", (e) => {
     }
     touches.set(e.pointerId, e);
   }
-  if (!drag) { if (e.pointerType === "mouse") { const b = under_(e); if (!held && b !== hover) { hover = b; wake(); } canvas.style.cursor = held ? (b === held ? "grab" : "") : b ? "pointer" : ""; } return; }
+  if (!drag) { if (e.pointerType === "mouse") { const b = under_(e); if (!held && b !== hover) { hover = b; if (b) complete(b.game); wake(); } canvas.style.cursor = held ? (b === held ? "grab" : "") : b ? "pointer" : ""; } return; }
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.far += Math.hypot(dx, dy);
   if (held && drag.far > 5) { const k = 4.4 / Math.min(size[0], size[1]) / Math.max(1, zoom * .8); swing = [dx * k, dy * k]; drag.at = performance.now(); turnBy(...swing); }
 });
@@ -374,7 +380,23 @@ addEventListener("keydown", (e) => {
 });
 canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); document.documentElement.classList.remove("shelf"); });
 
-await document.fonts.load('600 62px "Pixelify Sans"').catch(() => {});
-card.inert = true; resize(); stage.classList.add("ready");
+/** The shelf as a flat picture with a margin around it, for art/boxes.mjs. */
+function still(width, aspect, more) {
+  const was = renderer.getPixelRatio(); renderer.setPixelRatio(1); renderer.setSize(width, Math.round(width / aspect), false); frameFor(aspect, more); key.shadow.needsUpdate = true;
+  renderer.render(scene, camera); const url = canvas.toDataURL("image/webp", .62);
+  renderer.setPixelRatio(was); size = [0, 0]; resize(); return { url, fit: span[0] / span[1], over: more * Math.max(1, span[1] * aspect / span[0]) };
+}
+
+// A picture of the shelf stands here until the real one can be shown whole. A tap on it counts.
+let early = null;
+const tap = (e) => { early = e; stage.style.cursor = "progress"; };
+stage.addEventListener("click", tap);
+await lettering; card.inert = true; resize();
+await Promise.all(loads);
+await renderer.compileAsync(scene, camera).catch(() => {});
+key.shadow.needsUpdate = true; renderer.render(scene, camera);
+stage.classList.add("ready"); stage.removeEventListener("click", tap); stage.style.cursor = "";
+setTimeout(() => stage.querySelector(".still")?.remove(), 600);
+if (early) pickUp(under_(early)); wake();
 // For the tests, and for the curious.
-window.shelf = { games, pickUp: (slug) => pickUp(boxes.find((b) => b.main && b.game.slug === slug)), putBack, turnBy, zoomAt, state: () => ({ held: held?.game.slug ?? null, t: Math.max(...boxes.map((b) => b.t)), zoom, layout, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), where: (slug) => { const b = boxes.find((o) => o.main && o.game.slug === slug); const p = b.mesh.position.clone().project(camera), r = canvas.getBoundingClientRect(); return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height]; } };
+window.shelf = { games, still, pickUp: (slug) => pickUp(boxes.find((b) => b.main && b.game.slug === slug)), putBack, turnBy, zoomAt, state: () => ({ held: held?.game.slug ?? null, t: Math.max(...boxes.map((b) => b.t)), zoom, layout, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }), where: (slug) => { const b = boxes.find((o) => o.main && o.game.slug === slug); const p = b.mesh.position.clone().project(camera), r = canvas.getBoundingClientRect(); return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height]; } };

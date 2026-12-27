@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://noblehousestudios.github.io"><img src="img/banner.png" alt="Noble House Studios: the house at dusk above pictures of a rocket launch, a lamplit mine, a stone demon with a furnace in its chest and a ship under a dying star" width="100%"></a>
+  <a href="https://noblehousestudios.github.io"><img src="img/share.jpg" alt="The Noble House Studios sign above a wooden shelf with four boxed games: Tame the Skies, Deep Well, Chaos Guardians and Cinder Reach" width="100%"></a>
 </p>
 
 <h2 align="center">Our games</h2>
@@ -42,8 +42,10 @@
 
 It is plain HTML, CSS and JavaScript with no build step, published to GitHub Pages on every push to `main`.
 
-The shelf is `shelf.js`, drawn with [three.js](vendor/README.md). The games on it come from `boxes/games.json`. [ADDING-A-GAME.md](ADDING-A-GAME.md) says how to add one and has a prompt for it. Browsers without WebGL get the covers as flat pictures. The page has a few hidden things, all in `secrets.js`.
+The shelf is `shelf.js`, drawn with [three.js](vendor/README.md). The games on it come from `boxes/games.json`. [ADDING-A-GAME.md](ADDING-A-GAME.md) says how to add one and has a prompt for it. While the shelf loads, the page shows a picture of it, `img/shelf-wide.webp` or `img/shelf-tall.webp`. `node art/boxes.mjs none` takes those again; run it after any change to how the shelf looks. Browsers without WebGL get the covers as flat pictures. The page has a few hidden things, all in `secrets.js`.
 
-The pixel art comes from `art/draw.py` (`pip install pillow`, then `python3 art/draw.py`). `img/logo.png` is the studio logo and is not generated; the script builds the animated version from it. Every picture it draws uses only the colors in `PALETTE`. The fonts are Pixelify Sans and Nunito, under the licenses in `fonts/`. The fonts on the boxes are in `art/fonts`.
+The sign, the room by the fire and the toy rocket are Blender scenes in `art/room`, run the same way as the covers. `flames.py` there draws the fire. The colors and type of the page are the ones on the boxes and price tags.
+
+The pixel art from the first version of the page is no longer shown on it, apart from the logo. It comes from `art/draw.py` (`pip install pillow`, then `python3 art/draw.py`). `img/logo.png` is the studio logo and is not generated; the script builds the animated version from it. Every picture it draws uses only the colors in `PALETTE`. The fonts are Archivo Black and Archivo Narrow, under the license in `fonts/`. The other fonts on the boxes are in `art/fonts`.
 
 </details>

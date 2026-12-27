@@ -9,7 +9,7 @@ Each game on the site is a cardboard box from about 1997, with artwork from now.
    - `shot-1.jpg` to `shot-4.jpg`, 16:9, about 960 wide. Real screenshots of the game.
    - `logo.svg`, only if the game has a drawn title of its own.
 2. **Words.** Copy an entry in `boxes/games.json` and change every field. The table below says what each one is. Only claim what the game does today.
-3. **Print the box.** `npm install --no-save playwright && node art/boxes.mjs <slug>`. This lays out the six sides from `art/box.html`, saves them as `front`, `back`, `left`, `right`, `top` and `bottom.webp`, and rewrites the list in `index.html`. It stops if a picture is missing or the text on the back is too long.
+3. **Print the box.** `npm install --no-save playwright && node art/boxes.mjs <slug>`. This lays out the six sides from `art/box.html`, saves them as `front`, `back`, `left`, `right`, `top` and `bottom.webp`, with half-size copies for the shelf, rewrites the list in `index.html`, and takes the picture of the shelf that shows while the real one loads. It stops if a picture is missing or the text on the back is too long.
 4. **Look at it.** `python3 -m http.server` and open <http://localhost:8000>. Pick the box up and turn it over. Check a phone width too.
 5. **The rest.** Add the game to the table in `README.md` and to the two descriptions at the top of `index.html`.
 
