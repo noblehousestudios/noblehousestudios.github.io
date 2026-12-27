@@ -1,136 +1,92 @@
-@font-face { font-family: "Pixelify Sans"; src: url(fonts/pixelify-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: Nunito; src: url(fonts/nunito-latin-wght-normal.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Archivo Black"; src: url(fonts/archivo-black-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Archivo Narrow"; src: url(fonts/archivo-narrow-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Archivo Narrow"; src: url(fonts/archivo-narrow-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
-/* Colors are the logo's own: the same set as PALETTE in art/draw.py. */
-:root {
-  color-scheme: dark;
-  --night: #01030e; --cream: #feebc7; --gold: #ffd976; --coral: #f2606a;
-  --wood: #7d2f5c; --wood-light: #f2606a; --wood-dark: #4a2038;
-  --px: 3px; /* one drawn pixel */
-}
+/* One piece of furniture: the sign on top, the shelf, a panel with the list, and the room it stands in.
+   The type is the type on the boxes. The red and the paper are the price tags. */
+:root { color-scheme: dark; --dark: #140a06; --cream: #f6ead0; --brass: #d6a355; --red: #b92a34; --ink: #21140f; }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: var(--night); color: var(--cream); font: 17px/1.55 Nunito, system-ui, sans-serif; overflow-x: clip; }
+body { margin: 0; background: var(--dark); color: var(--cream); font: 19px/1.45 "Archivo Narrow", "Arial Narrow", system-ui, sans-serif; overflow-x: clip; }
 h1, h2, h3, p { margin: 0; }
-h2, h3, .play, .soon { font-family: "Pixelify Sans", ui-monospace, monospace; font-variant-ligatures: none; }
+h2, h3 { font-family: "Archivo Black", system-ui, sans-serif; font-weight: 400; text-wrap: balance; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+:is(a, button):focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
 
-/* Outside, at dusk */
-header { position: relative; overflow: hidden; padding: 0 16px 44px; background: url(img/trees.png) bottom / auto calc(56 * var(--px)) repeat-x; image-rendering: pixelated; }
-header::before {
-  content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 4px; color: var(--cream);
-  box-shadow: 6vw 60px, 13vw 190px #7c6aa8, 19vw 110px #7c6aa8, 24vw 34px, 29vw 220px, 33vw 90px #7c6aa8,
-    67vw 44px #7c6aa8, 71vw 170px, 77vw 84px, 82vw 230px #7c6aa8, 88vw 52px #7c6aa8, 94vw 150px;
-  animation: twinkle 5s steps(3) infinite alternate, nightfall 3s 1.2s linear backwards;
-}
-.logo { display: block; position: relative; width: min(300px, 70vw); aspect-ratio: 1; margin: -26px auto -8px; background: url(img/logo-animated.png) 0 0 / 800% 100%; mix-blend-mode: lighten; animation: logo 2.4s steps(8) infinite; }
-/* the sunset breathing behind the house */
-h1 { position: relative; }
-.sky { position: absolute; inset: 0; pointer-events: none; }
-.star, .cloud { position: absolute; display: block; }
-/* a pixel that flares into a four-point sparkle */
-.star { width: var(--px); height: var(--px); background: var(--cream); box-shadow: 0 calc(-1 * var(--px)) var(--gold), 0 var(--px) var(--gold), calc(-1 * var(--px)) 0 var(--gold), var(--px) 0 var(--gold), 0 calc(-2 * var(--px)) #feebc766, 0 calc(2 * var(--px)) #feebc766, calc(-2 * var(--px)) 0 #feebc766, calc(2 * var(--px)) 0 #feebc766; animation: sparkle 3.8s ease-in-out var(--twinkle) infinite, starrise 1.6s var(--out) backwards; }
-.cloud { left: 0; width: calc(64px * var(--size)); height: calc(16px * var(--size)); background: url(img/cloud.png) 0 0 / 100% 100%; image-rendering: pixelated; opacity: .75; translate: -100% 0; animation: sail var(--sail) linear var(--from) infinite, nightfall 3s var(--out) linear backwards; }
-h1::before { content: ""; position: absolute; left: 50%; top: 40%; width: min(440px, 100vw); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, #f2606a38, #7c4aa51f 60%, transparent); animation: breathe 6s ease-in-out infinite alternate; pointer-events: none; }
-/* fireflies over the treeline */
-header::after { content: ""; position: absolute; left: 0; bottom: 70px; width: 3px; height: 3px; background: var(--gold); box-shadow: 8vw 0 var(--gold), 17vw 34px var(--gold), 31vw -12px var(--gold), 68vw 22px var(--gold), 81vw -18px var(--gold), 93vw 12px var(--gold); animation: drift 9s ease-in-out infinite alternate, glimmer 3.5s ease-in-out infinite alternate; }
+/* The sign */
+header { position: relative; height: clamp(230px, 23vw, 400px); overflow: hidden; background: var(--dark); transition: filter 1.2s; animation: lights 1.1s linear; }
+h1 { height: 100%; }
+header img { position: absolute; left: 50%; top: 0; translate: -50% 0; width: auto; height: 100%; max-width: none; -webkit-mask: linear-gradient(90deg, #0000, #000 12% 88%, #0000); mask: linear-gradient(90deg, #0000, #000 12% 88%, #0000); }
+.logo { position: absolute; left: 50%; top: 12%; height: 76%; aspect-ratio: 1.09; translate: -50% 0; }
+@keyframes lights { 0%, 100% { filter: none; } 0%, 12% { filter: brightness(.35); } 14%, 20% { filter: brightness(.95); } 22%, 34% { filter: brightness(.4); } 38% { filter: none; } }
 
 /* The shelf. shelf.js draws it; without WebGL it stays away and the list below shows the boxes flat. */
-.stage { display: none; position: relative; height: clamp(380px, 47vw, min(86svh, 900px)); border-top: 12px solid var(--wood); background: #050308; overflow: hidden; }
+.stage { display: none; position: relative; container-type: size; height: clamp(380px, 47vw, min(86svh, 900px)); background: #050308; overflow: hidden; }
 .shelf .stage { display: block; }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.1s; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.still img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-width: none; width: calc(var(--wide-over) * min(100cqw, 100cqh * var(--wide))); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .stage.ready canvas { opacity: 1; }
 .stage.holding canvas { touch-action: none; }
 .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 120px 10px #000b; }
-.picks button { position: absolute; left: 50%; bottom: 16px; z-index: 2; translate: -50% 0; opacity: 0; pointer-events: none; padding: 9px 18px; border: 0; background: var(--cream); color: #1c1236; font: 700 17px Nunito, sans-serif; }
-.picks button:focus-visible { opacity: 1; outline: 3px solid var(--gold); outline-offset: 3px; }
+.picks button { position: absolute; left: 50%; bottom: 16px; z-index: 2; translate: -50% 0; opacity: 0; pointer-events: none; padding: 9px 18px; border: 0; background: var(--cream); color: var(--ink); font: 700 19px "Archivo Narrow", sans-serif; }
+.picks button:focus-visible { opacity: 1; }
 .stage.holding .picks { visibility: hidden; }
 .held { position: absolute; z-index: 2; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 20px max(4vw, 16px); opacity: 0; transition: opacity .35s; pointer-events: none; }
-.held strong { font: 600 30px/1.1 "Pixelify Sans", ui-monospace, monospace; }
-.held p { font-size: 15px; opacity: .8; }
+.held strong { font: 400 27px/1.15 "Archivo Black", sans-serif; }
+.held p { font-size: 17px; opacity: .85; }
 .holding .held { opacity: 1; transition-delay: .45s; }
 .holding .held :is(a, button) { pointer-events: auto; }
 .held .play { margin: 0; }
 .held div:last-child { display: flex; gap: 20px; align-items: center; }
-.held .back { padding: 10px 4px; border: 0; white-space: nowrap; background: none; color: var(--cream); font: 600 17px Nunito, sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.held .back:focus-visible { outline: 3px solid var(--gold); }
-.flat { width: 100%; max-width: 320px; margin-bottom: 4px; box-shadow: 0 10px 24px #0009; }
+.held .back { padding: 10px 4px; border: 0; white-space: nowrap; background: none; color: var(--cream); font: 700 19px "Archivo Narrow", sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.flat { width: 100%; max-width: 320px; margin-bottom: 14px; box-shadow: 0 10px 24px #0009; }
 .shelf .flat { display: none; }
 
-/* Inside, by the fire */
-main { position: relative; background: url(img/wall.png) center top / calc(32 * var(--px)); image-rendering: pixelated; border-top: 12px solid var(--wood); box-shadow: inset 0 3px var(--wood-dark); padding: 36px max(4vw, 16px) 0; }
-main::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 75% at 50% 78%, #fb9a4b4d, transparent); pointer-events: none; animation: firelight 2.6s ease-in-out infinite alternate; }
-main::after { content: ""; position: absolute; inset: auto 0 0; height: 96px; background: url(img/floor.png) center top / auto 96px; border-top: 9px solid var(--wood-dark); }
-.hello { grid-column: 1 / -1; padding-bottom: 32px; text-align: center; }
-h2 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.05; font-weight: 600; }
-.hello p { font-size: 19px; margin-top: 8px; }
-.room { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 2.6vw, 40px); }
-/* The hearth has the row under the games, with something to sit in and something to read. */
-.fireside { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(24px, 5vw, 72px); margin-top: 44px; }
-.armchair, .bookcase { flex: none; margin-bottom: 57px; background: 0 0 / 100% 100%; }
-.armchair { width: calc(72 * var(--px)); height: calc(64 * var(--px)); background-image: url(img/armchair.png); }
-.bookcase { width: calc(60 * var(--px)); height: calc(92 * var(--px)); background-image: url(img/bookcase.png); }
-.hearth { flex: none; width: calc(128 * var(--px)); height: calc(127 * var(--px)); margin-bottom: 39px; background: url(img/hearth.png) 0 0 / 400% 100%; animation: fire .72s steps(4) infinite; }
+/* The panel under it, with a molding on top */
+main { position: relative; background: linear-gradient(#140a06d9, #140a06ad 300px, #140a06d0), url(img/shelf-wood.webp) center top / 720px; padding-top: clamp(44px, 5vw, 64px); }
+main::before { content: ""; position: absolute; inset: 0 0 auto; height: 20px; background: linear-gradient(#ffdca82e, #0000 14%, #0004 46%, #ffdca81f 52%, #0000 66%, #000a), url(img/shelf-wood.webp) 0 40% / 620px; box-shadow: 0 10px 22px #000b; }
+.room { max-width: 1360px; margin: 0 auto; padding: 0 max(4vw, 16px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px clamp(20px, 2.8vw, 44px); }
+.hello { grid-column: 1 / -1; margin-bottom: -10px; }
+h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; }
+.game { display: flex; flex-direction: column; align-items: flex-start; padding-top: 16px; border-top: 3px solid var(--brass); }
+h3 { font-size: 25px; line-height: 1.12; margin: 0 0 8px; }
+.play { display: inline-block; margin: 16px 0 10px; padding: 11px 20px 12px; border-radius: 3px; background: var(--red); color: #fff6e2; font: 700 20px/1.2 "Archivo Narrow", sans-serif; text-decoration: none; box-shadow: inset 0 1px #ffffff40, inset 0 -2px #0004, 0 3px 8px #0008; }
+.play:hover { background: #d0353f; }
+.play:active { transform: translateY(2px); }
+small { display: block; font-size: 17px; line-height: 1.4; color: #e2d2b4; }
 
-h3 { font-size: 32px; line-height: 1.1; font-weight: 600; margin: 0 0 6px; }
-.play, .soon { display: inline-block; margin: 16px 0 10px; padding: 9px 20px 11px; font-size: 21px; line-height: 1.2; }
-.play { background: var(--gold); color: #1c1236; text-decoration: none; font-weight: 600; box-shadow: 0 -3px var(--cream), 0 3px var(--coral), -3px 0 var(--gold), 3px 0 var(--gold); }
-.play:hover { background: var(--cream); }
-.play:active { transform: translateY(3px); }
-.soon { color: var(--gold); box-shadow: 0 0 0 3px var(--wood-light); background: var(--wood-dark); }
-small { display: block; font-size: 15px; line-height: 1.45; color: var(--cream); opacity: .85; }
+/* The room: one picture, with a fire laid over it */
+.fireside { --k: 1; --from: 0%; position: relative; margin-top: clamp(-30px, -1vw, 0px); aspect-ratio: 2600 / 1100; overflow: hidden; -webkit-mask: linear-gradient(#0000, #000 22%); mask: linear-gradient(#0000, #000 22%); transition: filter 1.2s; }
+.fireside img { width: 100%; height: 100%; object-fit: cover; }
+.fireside > :not(picture) { position: absolute; left: calc((var(--x) - var(--from)) * var(--k)); width: calc(var(--w) * var(--k)); }
+.flames { --x: 43%; --w: 14%; top: 56%; aspect-ratio: 300 / 230; background: url(img/flames.webp) 0 0 / 2000% 100%; mix-blend-mode: screen; animation: fire 1.25s steps(20) infinite; transition: opacity 1.2s; }
+@keyframes fire { to { background-position: 105.2632% 0; } }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding: 18px max(4vw, 16px) 24px; }
 footer a { padding-block: 10px; text-underline-offset: 4px; }
 
-/* The sky starts empty. Stars come out one at a time with a flare, then the clouds roll in.
-   A filter, so it stacks with the twinkling. */
-@keyframes nightfall { from { filter: opacity(0); } }
-@keyframes starrise { from { filter: opacity(0); } 45% { filter: brightness(1.8) drop-shadow(0 0 9px #ffd976) drop-shadow(0 0 4px #feebc7); } }
-@keyframes fire { to { background-position: 133.333% 0; } }
-@keyframes twinkle { to { opacity: .35; } }
-@keyframes sparkle { 0%, 55%, 100% { opacity: .15; scale: .4; } 75% { opacity: 1; scale: 1.15; } }
-@keyframes sail { from { translate: -100% 0; } to { translate: 100vw 0; } }
-@keyframes logo { to { background-position: 114.2857% 0; } }
-@keyframes breathe { from { opacity: .55; scale: .96; } to { opacity: 1; scale: 1.04; } }
-@keyframes drift { to { translate: 18px -14px; } }
-@keyframes glimmer { from { opacity: .1; } to { opacity: .8; } }
-@keyframes firelight { from { opacity: .72; } to { opacity: 1; } }
-
-/* Two and two, with the fire underneath. */
-@media (max-width: 1080px) {
-  .room { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
-  .hello { padding-bottom: 0; margin-bottom: -16px; }
-  .fireside { margin-top: 0; }
-  .armchair, .bookcase { display: none; }
-}
-@media (max-width: 860px) {
-  :root { --px: 2.5px; }
-}
+@media (max-width: 1080px) { .room { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
-  header { padding-bottom: 32px; }
+  header img { -webkit-mask: none; mask: none; }
   .stage { height: min(150vw, 84svh); }
   .held { flex-direction: column; text-align: center; padding-block: 40px 16px; background: linear-gradient(#0000, #04020ae6 45%); }
   .held strong { display: none; }
-  .held p { font-size: 14px; }
-  .held .play { font-size: 19px; padding-inline: 14px; }
-  .room { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+  .held p { font-size: 16px; }
+  .held .play { padding-inline: 14px; }
+  .room { grid-template-columns: minmax(0, 1fr); }
+  .fireside { aspect-ratio: 1180 / 1100; margin-top: 8px; --k: 2.2034; --from: 27.31%; }
 }
-/* Things to find. See secrets.js. */
-.hearth, .bookcase { position: relative; }
-.secret { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
-.secret:focus-visible { outline: 3px solid var(--gold); }
-.cat { left: 54%; top: 84%; width: 29%; height: 16%; }
-.skull { left: 68%; top: 13%; width: 18%; height: 14%; }
-.say { position: fixed; z-index: 5; left: 50%; bottom: 20px; translate: -50% 0; width: max-content; max-width: min(90vw, 420px); padding: 10px 16px; background: var(--cream); color: #1c1236; font-weight: 700; text-align: center; box-shadow: 0 0 0 3px var(--coral); }
-.say:empty { display: none; }
-.rocket { position: fixed; z-index: 4; bottom: -80px; left: var(--from); width: 15px; height: 45px; background: var(--cream); pointer-events: none; animation: launch 2.6s cubic-bezier(.5, 0, 1, .6) forwards; }
-.rocket::before { content: ""; position: absolute; bottom: 100%; left: 0; border: 7.5px solid transparent; border-top: 0; border-bottom: 15px solid var(--coral); }
-.rocket::after { content: ""; position: absolute; top: 100%; left: 3px; width: 9px; height: 24px; background: linear-gradient(var(--gold), var(--coral), transparent); }
-@keyframes launch { to { translate: 12vw calc(-100vh - 200px); } }
-header .sky, header::before, main::before { transition: filter 1.5s; }
-body.quiet header .sky, body.quiet header::before { filter: opacity(.08); }
-body.quiet main::before { filter: hue-rotate(220deg); }
+@media (max-width: 720px) and (max-aspect-ratio: 21/20) { .still img { width: calc(var(--tall-over) * min(100cqw, 100cqh * var(--tall))); } }
 
-@media (prefers-reduced-motion: reduce) { .hearth, .logo, h1::before, header::before, header::after, main::before, .star, .cloud { animation: none; } .star { opacity: .6; scale: .6; animation: nightfall 1.6s var(--out) backwards; } header::before { animation: nightfall 3s 1.2s backwards; } .cloud, .rocket { display: none; } }
+/* Things to find. See secrets.js. */
+.secret { padding: 0; border: 0; background: none; cursor: pointer; }
+.cat { --x: 57.5%; --w: 13%; top: 73%; height: 17%; }
+.skull { --x: 59.5%; --w: 4.5%; top: 30%; height: 12%; }
+.say { position: fixed; z-index: 5; left: 50%; bottom: 20px; translate: -50% 0; width: max-content; max-width: min(90vw, 420px); padding: 11px 18px; border-radius: 3px; background: var(--cream); color: var(--ink); font-weight: 700; text-align: center; box-shadow: 0 0 0 3px #a87a34, 0 8px 24px #000a; }
+.say:empty { display: none; }
+.rocket { position: fixed; z-index: 4; bottom: -170px; left: var(--from); width: 56px; height: 160px; background: url(img/rocket.webp) center / contain no-repeat; pointer-events: none; animation: launch 2.6s cubic-bezier(.5, 0, 1, .6) forwards; }
+@keyframes launch { to { translate: 12vw calc(-100vh - 360px); } }
+body.quiet :is(header, .fireside) { filter: brightness(.22) saturate(.5); }
+body.quiet .flames { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) { header, .flames { animation: none; } .rocket { display: none; } }
