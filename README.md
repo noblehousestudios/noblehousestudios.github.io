@@ -31,8 +31,8 @@
     <td width="33%" valign="top">
       <h3>Cinder Reach</h3>
       <p>A space exploration game about a salvage captain in debt under dying stars. Plot jumps, drive a rover through ruins, fight on a hex grid and board what you cripple.</p>
-      <p><b>Coming soon to itch.io</b></p>
-      <p><sub>For desktop browsers. An early build of the first act.</sub></p>
+      <p><a href="https://noblehousestudios.itch.io/cinder-reach"><b>Play it in your browser</b></a></p>
+      <p><sub>Free, on desktop. An early build of the first act.</sub></p>
     </td>
   </tr>
 </table>
