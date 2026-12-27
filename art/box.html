@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- The six sides of a box, laid out at 150 dots to the inch. art/boxes.mjs fills it in and takes the pictures. -->
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Archivo Black"; src: url(fonts/archivo-black-latin-400-normal.woff2); }
+@font-face { font-family: "Alfa Slab One"; src: url(fonts/alfa-slab-one-latin-400-normal.woff2); }
+@font-face { font-family: "New Rocker"; src: url(fonts/new-rocker-latin-400-normal.woff2); }
+@font-face { font-family: Orbitron; src: url(fonts/orbitron-latin-900-normal.woff2); font-weight: 900; }
+@font-face { font-family: Archivo; src: url(fonts/archivo-narrow-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: Archivo; src: url(fonts/archivo-narrow-latin-700-normal.woff2); font-weight: 700; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #888; font: 400 27px/1.3 Archivo; color: var(--ink); }
+.side { position: relative; overflow: hidden; background: var(--paper); margin-bottom: 40px; }
+.front, .back { width: 1200px; height: 1500px; }
+.left, .right { width: 300px; height: 1500px; }
+.top, .bottom { width: 1200px; height: 300px; }
+.art { position: absolute; inset: 0; background: var(--cover) center / cover; }
+
+/* The name of the game */
+.logo { font: 900 200px/.86 var(--font); text-align: center; }
+.logo span { display: block; white-space: nowrap; position: relative; padding: .06em .08em .1em; }
+.logo span::before { content: attr(data-t); position: absolute; inset: 0; padding: inherit; color: var(--edge); -webkit-text-stroke: .11em var(--edge); filter: drop-shadow(0 .045em 0 var(--edge)) drop-shadow(0 .05em .12em #000c); }
+.logo b { position: relative; font-weight: inherit; background: var(--fill); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.logo img { display: block; width: 100%; filter: drop-shadow(0 5px 22px #000d) drop-shadow(0 0 5px #000a); }
+
+/* Front */
+.front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0007, #0000 26%, #0000 74%, #000b 95%); }
+.front > * { z-index: 1; }
+.front .art { z-index: 0; background-size: cover; }
+.front .band { position: absolute; inset: 0 0 auto; height: 74px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; background: #0d0d10; border-bottom: 5px solid var(--accent); font: 700 31px Archivo; letter-spacing: .12em; text-transform: uppercase; color: #f4f1ea; }
+.front .band i { font-style: normal; font-weight: 400; letter-spacing: .06em; }
+.front .logo { position: absolute; top: 112px; left: 50px; right: 50px; }
+.front .logo img { width: 82%; margin: 14px auto 0; }
+.front .tag { position: absolute; left: 60px; right: 60px; bottom: 218px; text-align: center; font: 700 47px/1.12 Archivo; text-wrap: balance; text-shadow: 0 2px 4px #000, 0 0 26px #000; }
+.front .foot { position: absolute; inset: auto 44px 38px; display: flex; align-items: flex-end; justify-content: space-between; }
+.house { display: block; }
+.badges { display: flex; gap: 18px; }
+.badge { height: 146px; border-radius: 9px; overflow: hidden; text-align: center; font: 700 19px/1.1 Archivo; letter-spacing: .04em; color: #15151a; background: #f4f1ea; box-shadow: 0 0 0 3px #15151a, 0 0 0 5px #f4f1ea; }
+.badge.cd { width: 146px; padding-top: 9px; }
+.badge.cd strong { display: block; font: 400 34px/1 "Archivo Black"; }
+.badge.cd svg { width: 66px; margin: 6px auto 3px; display: block; }
+.badge.any { width: 158px; background: linear-gradient(#2f6fb0, #143a6b); color: #fff; padding: 11px 6px 0; }
+.badge.any svg { width: 58px; display: block; margin: 0 auto 7px; }
+
+/* Back */
+.back { padding: 52px 56px; background: linear-gradient(var(--paper), var(--shade)); }
+.back .art { opacity: .34; background-position: var(--focus); -webkit-mask: linear-gradient(#000 0, #0000 52%); mask: linear-gradient(#000 0, #0000 52%); }
+.back > * { position: relative; }
+.back .art { position: absolute; }
+.back h2 { font: 900 60px/1.04 var(--font); color: var(--accent); text-wrap: balance; text-shadow: 0 3px 0 #000a, 0 0 24px #000a; }
+.back .pitch { margin-top: 20px; font-size: 32px; line-height: 1.27; text-shadow: 0 1px 3px #000; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin-top: 30px; }
+.shots figure { background: #0b0b0e; border: 4px solid #f4f1ea; box-shadow: 0 7px 18px #000a; }
+.shots img { display: block; width: 100%; height: 274px; object-fit: cover; }
+.shots figcaption { padding: 7px 12px 8px; background: #f4f1ea; color: #17171c; font: 700 23px/1.1 Archivo; }
+.lower { display: grid; grid-template-columns: 1.04fr 1fr; gap: 34px; margin-top: 30px; }
+.lower li { list-style: none; padding: 0 0 10px 34px; font: 700 28px/1.17 Archivo; position: relative; }
+.lower li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 15px; height: 15px; background: var(--accent); rotate: 45deg; }
+.needs { border: 3px solid var(--accent); padding: 13px 18px 12px; background: #0007; font-size: 21.500px; line-height: 1.16; }
+.needs h3 { font: 700 23px Archivo; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.needs p { padding: 3px 0; }
+.legal { position: absolute; left: 56px; right: 56px; bottom: 36px; display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; font-size: 18.500px; line-height: 1.25; }
+.legal p { flex: 1; opacity: .85; }
+.code { background: #fff; padding: 9px 13px 4px; color: #111; font: 400 19px/1.2 Archivo; letter-spacing: .24em; text-align: center; }
+.code svg { display: block; }
+
+/* Spines: read from the top down, as they do on a shelf */
+.left .art, .right .art { background-size: auto 100%; background-position: var(--focus); opacity: .62; }
+.left::before, .right::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #0006, #0000 20%, #0000 80%, #0006), linear-gradient(var(--shade) 0, #0000 24%, #0000 66%, var(--shade) 88%); }
+.spine { position: absolute; z-index: 2; left: 50%; top: 50%; width: 1500px; height: 300px; translate: -50% -50%; rotate: 90deg; display: flex; align-items: center; gap: 30px; padding: 0 44px 0 40px; }
+.spine .logo { flex: 1; font-size: var(--spine); line-height: 1; white-space: nowrap; }
+.spine .logo span { display: inline-block; }
+.spine .logo img { height: 200px; width: auto; margin: auto; }
+.spine > * { flex: none; }
+.spine .logo { flex: 1 1 0; }
+.up { rotate: -90deg; }
+.stripe { position: absolute; z-index: 1; inset: 0 0 auto; height: 14px; background: var(--accent); }
+
+/* Lid and base */
+.top .art { background-position: 50% 30%; opacity: .55; }
+.top::after, .bottom::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0000 60%, #0006); }
+.lid { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 50px; gap: 40px; }
+.lid .logo { font-size: 104px; white-space: nowrap; line-height: 1; }
+.lid .logo span { display: inline-block; }
+.lid .logo img { width: auto; height: 210px; }
+.bottom { background: var(--shade); }
+.bottom .lid p { flex: 1; font-size: 23px; line-height: 1.32; }
+</style>
+<body></body>
+<script>
+const CD = `<svg viewBox="0 0 66 66"><defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc6e8"/><stop offset=".35" stop-color="#f6e9b0"/><stop offset=".6" stop-color="#f3a9b8"/><stop offset="1" stop-color="#9ec4e6"/></linearGradient></defs><circle cx="33" cy="33" r="31" fill="url(#d)" stroke="#15151a" stroke-width="2.500"/><circle cx="33" cy="33" r="11" fill="#f4f1ea" stroke="#15151a" stroke-width="2"/><circle cx="33" cy="33" r="5" fill="#15151a"/></svg>`;
+const PANE = `<svg viewBox="0 0 58 54"><rect x="1.500" y="1.500" width="55" height="51" rx="4" fill="#d8dde2" stroke="#0b1f3a" stroke-width="3"/><rect x="5" y="5" width="48" height="10" fill="#143a8c"/><rect x="43" y="7" width="7" height="6" fill="#e6e9ec"/><rect x="5" y="17" width="48" height="32" fill="#fff"/><path d="M22 23l17 10-17 10z" fill="#2f9e6b"/></svg>`;
+function bars(word) {   // a made-up barcode, the same for the same game every time
+  let x = 0, seed = 7, out = ""; for (const c of word) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
+  while (x < 190) { seed = (seed * 1103515245 + 12345) >>> 0; const w = 2 + (seed >> 16) % 3 * 2, g = 2 + (seed >> 20) % 3 * 2; out += `<rect x="${x}" width="${w}" height="84"/>`; x += w + g; }
+  return `<svg width="196" height="84">${out}</svg>`;
+}
+window.fill = (g, number) => {
+  const b = g.box, dir = `../boxes/${g.slug}/`, set = (k, v) => document.body.style.setProperty(k, v);
+  set("--cover", `url(${dir}cover.jpg)`); set("--font", `"${b.font}"`);
+  for (const k of ["paper", "accent", "ink", "shade", "focus", "fill", "edge"]) if (b[k]) set(`--${k}`, b[k]);
+  const words = (list) => list.map((t) => `<span data-t="${t}"><b>${t}</b></span>`).join("");
+  const logo = (lines) => `<div class="logo">${b.logo ? `<img src="${dir}${b.logo}">` : words(lines)}</div>`;
+  const one = b.lines ? [b.lines.join(" ")] : [];
+  const house = (h) => `<img class="house" src="noble-house.png" style="height:${h}px">`;
+  const cd = `<div class="badge cd"><strong>PC</strong>${CD}CD-ROM</div>`, any = `<div class="badge any">${PANE}Windows, Mac<br>and Linux</div>`;
+  const code = `<div class="code">${bars(g.slug)}NHS ${String(number).padStart(3, "0")}</div>`;
+  const where = g.url.replace(/^https:\/\//, "");
+  document.body.innerHTML = `
+<div class="side front"><div class="art"></div><div class="band">PC CD-ROM <i>${b.genre}</i></div>${logo(b.lines)}<p class="tag">${b.tagline}</p><div class="foot">${house(158)}<div class="badges">${any}${cd}</div></div></div>
+<div class="side back"><div class="art"></div><h2>${b.headline}</h2><p class="pitch">${b.pitch}</p>
+<div class="shots">${b.shots.map((t, i) => `<figure><img src="${dir}shot-${i + 1}.jpg"><figcaption>${t}</figcaption></figure>`).join("")}</div>
+<div class="lower"><ul>${b.features.map((t) => `<li>${t}</li>`).join("")}<li>${b.players}</li></ul><div class="needs"><h3>System requirements</h3>${b.needs.map(([k, v]) => `<p><b>${k}:</b> ${v}.</p>`).join("")}</div></div>
+<div class="legal">${house(120)}<p>Developed and published by Noble House Studios.<br>Play it free at ${where}<br>Pictures from the game. No disc inside. There is no inside.</p>${code}</div></div>
+<div class="side left"><div class="art"></div><div class="stripe"></div><div class="spine">${cd.replace('badge cd"', 'badge cd up"')}${logo(one)}<div class="up">${house(150)}</div></div></div>
+<div class="side right"><div class="art"></div><div class="stripe"></div><div class="spine">${cd.replace('badge cd"', 'badge cd up"')}${logo(one)}<div class="up">${house(150)}</div></div></div>
+<div class="side top"><div class="art"></div><div class="lid">${house(170)}${logo(one)}${cd}</div></div>
+<div class="side bottom"><div class="lid">${house(170)}<p><b>${g.title}</b><br>${where}<br>© ${new Date().getFullYear()} Noble House Studios. This way down. Keep away from magnets, dragons and direct sunlight.</p>${code}</div></div>`;
+  // Set each name as large as its place allows.
+  for (const el of document.querySelectorAll(".logo")) {
+    if (el.querySelector("img")) continue;
+    const spans = [...el.children], front = el.closest(".front"), room = front ? 1100 : el.closest(".spine") ? 1040 : 640, tall = front ? 400 : 190;
+    el.style.fontSize = "100px"; const wide = Math.max(...spans.map((s) => { s.style.display = "inline-block"; const w = s.offsetWidth; s.style.display = ""; return w; }));
+    el.style.fontSize = Math.min(100 * room / wide, tall / (spans.length * .95)) + "px";
+  }
+};
+</script>
