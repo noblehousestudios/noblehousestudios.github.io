@@ -43,7 +43,7 @@ main::after { content: ""; position: absolute; inset: auto 0 0; height: 96px; ba
 .hello { grid-column: 1 / -1; padding-bottom: 32px; text-align: center; }
 h2 { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.05; font-weight: 600; }
 .hello p { font-size: 19px; margin-top: 8px; }
-.room { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(16px, 2.6vw, 40px); }
+.room { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 2.6vw, 40px); }
 /* The hearth has the row under the pictures, with something to sit in and something to read. */
 .fireside { grid-column: 1 / -1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(24px, 5vw, 72px); margin-top: 44px; }
 .armchair, .bookcase { flex: none; margin-bottom: 57px; background: 0 0 / 100% 100%; }
@@ -75,12 +75,11 @@ footer a { padding-block: 10px; text-underline-offset: 4px; }
 @keyframes glimmer { from { opacity: .1; } to { opacity: .8; } }
 @keyframes firelight { from { opacity: .72; } to { opacity: 1; } }
 
-/* Two and two: the third game sits beside the fire. */
+/* Two and two, with the fire underneath. */
 @media (max-width: 1080px) {
   .room { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
   .hello { padding-bottom: 0; margin-bottom: -16px; }
-  .game:nth-of-type(3) { padding-bottom: 136px; }
-  .fireside { grid-column: auto; align-self: end; margin-top: 0; }
+  .fireside { margin-top: 0; }
   .armchair, .bookcase { display: none; }
 }
 @media (max-width: 860px) {
@@ -89,6 +88,21 @@ footer a { padding-block: 10px; text-underline-offset: 4px; }
 @media (max-width: 720px) {
   header { padding-bottom: 32px; }
   .room { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
-  .game:nth-of-type(3) { padding-bottom: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .hearth, .logo, h1::before, header::before, header::after, main::before, .star, .cloud { animation: none; } .star { opacity: .6; scale: .6; } .cloud { display: none; } }
+/* Things to find. See secrets.js. */
+.hearth, .bookcase { position: relative; }
+.secret { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
+.secret:focus-visible { outline: 3px solid var(--gold); }
+.cat { left: 54%; top: 84%; width: 29%; height: 16%; }
+.skull { left: 68%; top: 13%; width: 18%; height: 14%; }
+.say { position: fixed; z-index: 5; left: 50%; bottom: 20px; translate: -50% 0; width: max-content; max-width: min(90vw, 420px); padding: 10px 16px; background: var(--cream); color: #1c1236; font-weight: 700; text-align: center; box-shadow: 0 0 0 3px var(--coral); }
+.say:empty { display: none; }
+.rocket { position: fixed; z-index: 4; bottom: -80px; left: var(--from); width: 15px; height: 45px; background: var(--cream); pointer-events: none; animation: launch 2.6s cubic-bezier(.5, 0, 1, .6) forwards; }
+.rocket::before { content: ""; position: absolute; bottom: 100%; left: 0; border: 7.5px solid transparent; border-top: 0; border-bottom: 15px solid var(--coral); }
+.rocket::after { content: ""; position: absolute; top: 100%; left: 3px; width: 9px; height: 24px; background: linear-gradient(var(--gold), var(--coral), transparent); }
+@keyframes launch { to { translate: 12vw calc(-100vh - 200px); } }
+header .sky, header::before, main::before { transition: opacity 1.5s, filter 1.5s; }
+body.quiet header .sky, body.quiet header::before { opacity: .08; }
+body.quiet main::before { filter: hue-rotate(220deg); }
+
+@media (prefers-reduced-motion: reduce) { .hearth, .logo, h1::before, header::before, header::after, main::before, .star, .cloud { animation: none; } .star { opacity: .6; scale: .6; } .cloud, .rocket { display: none; } }

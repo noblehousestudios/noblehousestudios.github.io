@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://noblehousestudios.github.io"><img src="img/banner.png" alt="Noble House Studios: the house at dusk above pictures of a rocket launch, a lamplit mine and a stone demon with a furnace in its chest" width="100%"></a>
+  <a href="https://noblehousestudios.github.io"><img src="img/banner.png" alt="Noble House Studios: the house at dusk above pictures of a rocket launch, a lamplit mine, a stone demon with a furnace in its chest and a ship under a dying star" width="100%"></a>
 </p>
 
 <h2 align="center">Our games</h2>
@@ -27,12 +27,20 @@
       <p><sub>Free. One campaign, six ages, a demon at the end of each.</sub></p>
     </td>
   </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>Cinder Reach</h3>
+      <p>A space exploration game about a salvage captain in debt under dying stars. Plot jumps, drive a rover through ruins, fight on a hex grid and board what you cripple.</p>
+      <p><b>Coming soon to itch.io</b></p>
+      <p><sub>For desktop browsers. An early build of the first act.</sub></p>
+    </td>
+  </tr>
 </table>
 
 <details>
 <summary>Changing this page</summary>
 
-It is plain HTML and CSS with no build step, published to GitHub Pages on every push to `main`. Each game is one `<article class="game">` in `index.html`.
+It is plain HTML and CSS with no build step, published to GitHub Pages on every push to `main`. Each game is one `<article class="game">` in `index.html`. The page has a few hidden things, all in `secrets.js`.
 
 The pixel art comes from `art/draw.py` (`pip install pillow`, then `python3 art/draw.py`). `img/logo.png` is the studio logo and is not generated; the script builds the animated version from it. Every picture uses only the colors in `PALETTE`. The fonts are Pixelify Sans and Nunito, under the licenses in `fonts/`.
 

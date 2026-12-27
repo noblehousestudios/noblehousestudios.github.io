@@ -340,6 +340,47 @@ def forge(w=176, h=132):
     return im
 
 
+def reach(w=176, h=132):
+    """Cinder Reach: a salvage ship under a dying star."""
+    im, d = canvas(w, h, NIGHT); rnd = random.Random(31)
+    for _ in range(90):
+        d.point((rnd.randrange(w), rnd.randrange(h)), fill=rnd.choice((INDIGO, PURPLE, "#a58fd0", CREAM)))
+    # the dying star, cooling in bands
+    glow(im, 134, 36, 46, ROSE, .5)
+    for r, c in ((24, "#7d2f5c"), (21, CORAL), (16, ORANGE), (9, GOLD)):
+        d.ellipse((134 - r, 36 - r, 134 + r, 36 + r), fill=c)
+    for x0, y0, x1 in ((113, 28, 132), (130, 47, 155), (118, 40, 127), (140, 24, 150)):
+        d.rectangle((x0, y0, x1, y0 + 1), fill="#4a2038")
+    # jump lanes between systems
+    nodes = ((14, 24), (50, 12), (82, 40), (134, 36))
+    for (ax, ay), (bx, by) in zip(nodes, nodes[1:]):
+        for i in range(0, 20, 2):
+            d.point((round(ax + (bx - ax) * i / 20), round(ay + (by - ay) * i / 20)), fill="#a58fd0")
+    for x, y in nodes[:3]:
+        d.rectangle((x - 1, y - 1, x + 1, y + 1), fill=CREAM); d.point((x - 3, y), fill=PURPLE); d.point((x + 3, y), fill=PURPLE)
+    # a ruined moon along the bottom, with a Vael monolith on it
+    d.ellipse((-60, 100, 200, 220), fill=PLUM); d.arc((-60, 100, 200, 220), 180, 360, fill="#56347f")
+    for x, y, r in ((24, 116, 7), (64, 108, 4), (100, 122, 9), (158, 118, 5)):
+        d.ellipse((x - r, y - r // 2, x + r, y + r // 2), fill=NIGHT); d.arc((x - r, y - r // 2, x + r, y + r // 2), 0, 180, fill=INDIGO)
+    d.polygon((138, 106, 141, 78, 147, 74, 150, 108), fill="#56347f"); d.line((141, 78, 147, 74), fill=CREAM)
+    for y in (84, 91, 98):
+        d.rectangle((143, y, 145, y + 2), fill=GOLD)
+    # the salvage ship
+    d.polygon((34, 66, 58, 56, 92, 60, 106, 68, 90, 76, 56, 78), fill="#a58fd0")
+    d.polygon((34, 66, 58, 70, 106, 68, 90, 76, 56, 78), fill=PURPLE)
+    d.polygon((54, 58, 66, 46, 78, 59), fill=INDIGO); d.polygon((58, 76, 66, 90, 80, 76), fill=INDIGO)
+    d.line((58, 56, 92, 60), fill=CREAM); d.rectangle((88, 62, 96, 65), fill=GOLD)
+    for x in (62, 70, 78):
+        d.rectangle((x, 68, x + 3, 70), fill="#3b2a6b")
+    for n, c in ((18, CORAL), (12, ORANGE), (6, GOLD)):
+        d.polygon((34, 63, 34 - n, 67, 34, 71), fill=c)
+    # raiders closing in
+    for x, y in ((150, 70), (164, 88)):
+        d.polygon((x - 9, y, x + 5, y - 6, x + 1, y, x + 5, y + 6), fill=CORAL); d.point((x + 6, y), fill=GOLD)
+    d.line((106, 68, 124, 69), fill=CREAM)
+    return im
+
+
 def armchair(w=72, h=64):
     """Stands left of the fire, turned toward it."""
     im, d = canvas(w, h)
@@ -495,10 +536,10 @@ def banner(logo):
     spot = ((w - logo.width) // 2, -66)
     under = im.crop((*spot, spot[0] + logo.width, spot[1] + logo.height)).convert("RGB")
     im.paste(ImageChops.lighter(under, logo), spot)
-    for n, pic in enumerate((skies(), well(), forge())):
-        x, y = 56 + n * 408, 354
-        d.rectangle((x - 12, y - 12, x + 363, y + 275), fill="#4a2528"); d.rectangle((x - 8, y - 8, x + 359, y + 271), fill="#a5633f"); d.rectangle((x - 4, y - 4, x + 355, y + 267), fill="#4a2528")
-        im.paste(big(pic, 2), (x, y))
+    for n, pic in enumerate((skies(), well(), forge(), reach())):
+        x, y = 68 + n * 300, 386
+        d.rectangle((x - 12, y - 12, x + 255, y + 194), fill="#4a2528"); d.rectangle((x - 8, y - 8, x + 251, y + 190), fill="#a5633f"); d.rectangle((x - 4, y - 4, x + 247, y + 186), fill="#4a2528")
+        im.paste(pic.resize((244, 183), Image.NEAREST), (x, y))
     return im.convert("RGB")
 
 
@@ -506,6 +547,7 @@ if __name__ == "__main__":
     logo = Image.open(OUT / "logo.png").convert("RGB")
     night_cloud().save(OUT / "cloud.png")
     snap(skies()).convert("RGB").save(OUT / "tame-the-skies.png"); snap(well()).convert("RGB").save(OUT / "deep-well.png"); snap(forge()).convert("RGB").save(OUT / "chaos-guardians.png")
+    snap(reach()).convert("RGB").save(OUT / "cinder-reach.png")
     snap(armchair()).save(OUT / "armchair.png"); snap(bookcase()).save(OUT / "bookcase.png")
     frames = [snap(hearth(i)) for i in range(4)]
     sheet, _ = canvas(128 * 4, 127)
