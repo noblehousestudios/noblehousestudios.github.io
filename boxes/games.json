@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "tame-the-skies",
+    "title": "Tame the Skies",
+    "url": "https://tame-the-skies.onrender.com",
+    "about": "A building game that starts with one mine and a few solar panels and works up to rocket launches and stranger science. Play solo or with friends.",
+    "note": "Free in your browser. The first load can take a minute.",
+    "box": {
+      "font": "Archivo Black", "logo": "logo.svg",
+      "paper": "#0b1420", "accent": "#e9b765", "ink": "#eef3f5", "shade": "#060b13",
+      "focus": "58% 50%",
+      "genre": "Industrial strategy",
+      "tagline": "One mine. One solar array. Then everything else.",
+      "headline": "The sky is not the limit. It is phase three of six.",
+      "pitch": "You have a mine, a few solar panels and a planet that belongs to other people. Dig, smelt, trade and build until something you made leaves the ground. Then find out what comes after orbit.",
+      "features": ["Build supply chains that end in a launch", "Settle a planet, then the places above it", "Trade, sign agreements or fall out with rival powers", "Play alone, or share one world with friends"],
+      "shots": ["Cinder Coast, a going concern", "A whole planet to argue over", "Forty feet across, with other stars in it", "Your rivals have faces, and opinions"],
+      "needs": [["Computer", "Anything with a current web browser"], ["Memory", "More than you had in 1997"], ["Modem", "Yes. The server naps, so the first call can take a minute"], ["CD-ROM drive", "Not needed. Sorry"]],
+      "players": "1 player, or up to 6 powers online"
+    }
+  },
+  {
+    "slug": "deep-well",
+    "title": "Deep Well",
+    "url": "https://noblehousestudios.itch.io/deep-well",
+    "about": "A mining game seen in cross-section. Dig down, prop up your tunnels before they cave in, and keep the lights on.",
+    "note": "Free in your browser. Still an early prototype.",
+    "box": {
+      "font": "Alfa Slab One", "lines": ["Deep Well"], "fill": "linear-gradient(#ffe9a8 8%, #ffb84d 48%, #d9541e 92%)", "edge": "#2a0f18",
+      "paper": "#1d1626", "accent": "#ffb84d", "ink": "#fff1da", "shade": "#100b18",
+      "focus": "50% 78%",
+      "genre": "Mining and engineering",
+      "tagline": "Six layers of rock, one pick, and something old at the bottom.",
+      "headline": "Down is the easy part.",
+      "pitch": "The claim is yours, all the way down. Dig a shaft, prop the roof before it lands on you, and hang a lamp so you can see what is chewing on the last one. The rock gets stranger the deeper you go.",
+      "features": ["20 biomes from the Root Cellar to the Clockwork Vault", "Tunnels that cave in if you forget the timber", "Smelt ore, craft better picks, dig deeper", "Weather, nights and wildlife up top"],
+      "shots": ["Claim No. 3026, first morning", "A Cave Crawler, and why you carry lamps", "194 meters down in the Gas Seam", "Snow on the smelter"],
+      "needs": [["Computer", "Anything with a current web browser"], ["Controls", "Keyboard and mouse"], ["Saves", "Three slots, kept in your browser"], ["CD-ROM drive", "Not needed. Bring a lamp instead"]],
+      "players": "1 miner"
+    }
+  },
+  {
+    "slug": "chaos-guardians",
+    "title": "Chaos Guardians",
+    "url": "https://noblehousestudios.itch.io/chaos-guardians",
+    "about": "A dark fantasy game played from the monsters' side. Break out of a demon's cells, win over rival champions, and build strongholds on the rifts to keep six old demons down. Heroes keep coming to stop you.",
+    "note": "Free in your browser. One campaign, six ages, a demon at the end of each.",
+    "box": {
+      "font": "New Rocker", "lines": ["Chaos Guardians"], "fill": "linear-gradient(#fff0c4 10%, #e9b765 50%, #8f5a24 92%)", "edge": "#140805",
+      "paper": "#17100c", "accent": "#e0a040", "ink": "#f0e2c4", "shade": "#0b0705",
+      "focus": "50% 45%",
+      "genre": "Dark fantasy",
+      "tagline": "The heroes are brave. They are also wrong.",
+      "headline": "There is a cell under a hill. Tonight it will be one short.",
+      "pitch": "Break out of the cells of Vharoth the Chainkeeper. Choose what you are, walk into an open land full of rifts, and close them. Build on each one, and hold it against heroes who think you are the dark.",
+      "features": ["Six ages, with an Elder demon under each", "12 rival champions who follow you once beaten", "24 kinds of guardian who level up and change shape", "47 rooms and 14 traps for your visitors"],
+      "shots": ["Harrowdeep, with the seal holding", "The Flayed Colossus", "The war map", "Stand still. It counts what moves"],
+      "needs": [["Computer", "Anything with a current web browser"], ["Memory", "Enough for six demons"], ["Modem", "The first load is up to 70 MB. At 56k, allow three hours"], ["CD-ROM drive", "Not needed. The disc would only melt"]],
+      "players": "1 player"
+    }
+  },
+  {
+    "slug": "cinder-reach",
+    "title": "Cinder Reach",
+    "url": "https://noblehousestudios.itch.io/cinder-reach",
+    "about": "A space exploration game about a salvage captain in debt under dying stars. Plot jumps, drive a rover through ruins, fight on a hex grid and board what you cripple.",
+    "note": "Free in your desktop browser. An early build of the first act.",
+    "box": {
+      "font": "Orbitron", "lines": ["Cinder", "Reach"], "fill": "linear-gradient(#ffe58a 10%, #f9c22b 49%, #fb6b1d 51%, #e83b3b 95%)", "edge": "#1c0a14",
+      "paper": "#201422", "accent": "#f9a53b", "ink": "#f6ece4", "shade": "#120a14",
+      "focus": "45% 60%",
+      "genre": "Space exploration",
+      "tagline": "The stars are going out. The bill is still due.",
+      "headline": "One ship, a crew of five and a debt that outlives suns.",
+      "pitch": "The stars of the Cinder Reach are going cold. You owe the Mirrin Concord 2,500 credits and own one salvage ship. Watch the fuel on every jump, talk to things made of light, and bring something back worth selling.",
+      "features": ["Five star systems, and fuel to count on every jump", "Rover runs through ruins while a storm builds", "Turn-based fleet combat on a hex grid", "Board the ships you cripple"],
+      "shots": ["Cinder-Fang picks a target", "Rover down in the Vael ruins", "The Orrith answer the call", "The star map"],
+      "needs": [["Computer", "A desktop with a current web browser"], ["Controls", "Keyboard and mouse. No phones"], ["Modem", "The first load is about 40 MB. At 56k, go to dinner"], ["CD-ROM drive", "Not needed. Mind the fuel gauge"]],
+      "players": "1 captain"
+    }
+  }
+]

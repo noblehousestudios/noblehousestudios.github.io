@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
+<script>try { if (document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("shelf"); } catch {}</script>
 </head>
 <body>
 <header>
@@ -36,43 +37,51 @@
   <h1><span class="logo" role="img" aria-label="Noble House Studios"></span></h1>
 </header>
 
+<section class="stage" aria-label="The game shelf">
+  <canvas aria-hidden="true"></canvas>
+  <div class="picks"></div>
+  <div class="held">
+    <div><strong></strong><p>Drag to turn it. Scroll or pinch to zoom.</p></div>
+    <div><button type="button" class="back">Put it back</button><a class="play" href="#"></a></div>
+  </div>
+</section>
+
 <main>
   <div class="room">
     <div class="hello">
       <h2>Our games</h2>
     </div>
 
-    <article class="game">
-      <a class="frame" href="https://tame-the-skies.onrender.com" tabindex="-1" aria-hidden="true"><img src="img/tame-the-skies.png" width="176" height="132" alt=""></a>
+    <!-- games: written by art/boxes.mjs -->
+    <article class="game" id="tame-the-skies">
+      <img class="flat" src="boxes/tame-the-skies/front.webp" width="1200" height="1500" loading="lazy" alt="">
       <h3>Tame the Skies</h3>
       <p>A building game that starts with one mine and a few solar panels and works up to rocket launches and stranger science. Play solo or with friends.</p>
       <a class="play" href="https://tame-the-skies.onrender.com">Play Tame the Skies</a>
       <small>Free in your browser. The first load can take a minute.</small>
     </article>
-
-    <article class="game">
-      <a class="frame" href="https://noblehousestudios.itch.io/deep-well" tabindex="-1" aria-hidden="true"><img src="img/deep-well.png" width="176" height="132" alt=""></a>
+    <article class="game" id="deep-well">
+      <img class="flat" src="boxes/deep-well/front.webp" width="1200" height="1500" loading="lazy" alt="">
       <h3>Deep Well</h3>
       <p>A mining game seen in cross-section. Dig down, prop up your tunnels before they cave in, and keep the lights on.</p>
       <a class="play" href="https://noblehousestudios.itch.io/deep-well">Play Deep Well</a>
       <small>Free in your browser. Still an early prototype.</small>
     </article>
-
-    <article class="game">
-      <a class="frame" href="https://noblehousestudios.itch.io/chaos-guardians" tabindex="-1" aria-hidden="true"><img src="img/chaos-guardians.png" width="176" height="132" alt=""></a>
+    <article class="game" id="chaos-guardians">
+      <img class="flat" src="boxes/chaos-guardians/front.webp" width="1200" height="1500" loading="lazy" alt="">
       <h3>Chaos Guardians</h3>
       <p>A dark fantasy game played from the monsters' side. Break out of a demon's cells, win over rival champions, and build strongholds on the rifts to keep six old demons down. Heroes keep coming to stop you.</p>
       <a class="play" href="https://noblehousestudios.itch.io/chaos-guardians">Play Chaos Guardians</a>
       <small>Free in your browser. One campaign, six ages, a demon at the end of each.</small>
     </article>
-
-    <article class="game">
-      <a class="frame" href="https://noblehousestudios.itch.io/cinder-reach" tabindex="-1" aria-hidden="true"><img src="img/cinder-reach.png" width="176" height="132" alt=""></a>
+    <article class="game" id="cinder-reach">
+      <img class="flat" src="boxes/cinder-reach/front.webp" width="1200" height="1500" loading="lazy" alt="">
       <h3>Cinder Reach</h3>
       <p>A space exploration game about a salvage captain in debt under dying stars. Plot jumps, drive a rover through ruins, fight on a hex grid and board what you cripple.</p>
       <a class="play" href="https://noblehousestudios.itch.io/cinder-reach">Play Cinder Reach</a>
       <small>Free in your desktop browser. An early build of the first act.</small>
     </article>
+    <!-- /games -->
 
     <div class="fireside">
       <i class="armchair" aria-hidden="true"></i>
@@ -90,5 +99,6 @@
 </footer>
 <p class="say" role="status"></p>
 <script src="secrets.js" defer></script>
+<script type="module">if (document.documentElement.classList.contains("shelf")) import("./shelf.js").catch((e) => { console.error(e); document.documentElement.classList.remove("shelf"); });</script>
 </body>
 </html>

@@ -40,8 +40,10 @@
 <details>
 <summary>Changing this page</summary>
 
-It is plain HTML and CSS with no build step, published to GitHub Pages on every push to `main`. Each game is one `<article class="game">` in `index.html`. The page has a few hidden things, all in `secrets.js`.
+It is plain HTML, CSS and JavaScript with no build step, published to GitHub Pages on every push to `main`.
 
-The pixel art comes from `art/draw.py` (`pip install pillow`, then `python3 art/draw.py`). `img/logo.png` is the studio logo and is not generated; the script builds the animated version from it. Every picture uses only the colors in `PALETTE`. The fonts are Pixelify Sans and Nunito, under the licenses in `fonts/`.
+The shelf is `shelf.js`, drawn with [three.js](vendor/README.md). The games on it come from `boxes/games.json`. [ADDING-A-GAME.md](ADDING-A-GAME.md) says how to add one and has a prompt for it. Browsers without WebGL get the covers as flat pictures. The page has a few hidden things, all in `secrets.js`.
+
+The pixel art comes from `art/draw.py` (`pip install pillow`, then `python3 art/draw.py`). `img/logo.png` is the studio logo and is not generated; the script builds the animated version from it. Every picture it draws uses only the colors in `PALETTE`. The fonts are Pixelify Sans and Nunito, under the licenses in `fonts/`. The fonts on the boxes are in `art/fonts`.
 
 </details>
