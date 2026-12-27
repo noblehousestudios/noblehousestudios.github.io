@@ -22,12 +22,12 @@ header::before {
   content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 4px; color: var(--cream);
   box-shadow: 6vw 60px, 13vw 190px #7c6aa8, 19vw 110px #7c6aa8, 24vw 34px, 29vw 220px, 33vw 90px #7c6aa8,
     67vw 44px #7c6aa8, 71vw 170px, 77vw 84px, 82vw 230px #7c6aa8, 88vw 52px #7c6aa8, 94vw 150px;
-  animation: twinkle 5s steps(3) infinite alternate;
+  animation: twinkle 5s steps(3) infinite alternate, nightfall 4s ease-in backwards;
 }
 .logo { display: block; position: relative; width: min(400px, 88vw); aspect-ratio: 1; margin: -24px auto 0; background: url(img/logo-animated.png) 0 0 / 800% 100%; mix-blend-mode: lighten; animation: logo 2.4s steps(8) infinite; }
 /* the sunset breathing behind the house */
 h1 { position: relative; }
-.sky { position: absolute; inset: 0; pointer-events: none; }
+.sky { position: absolute; inset: 0; pointer-events: none; animation: nightfall 4s ease-in backwards; }
 .star, .cloud { position: absolute; display: block; }
 /* a pixel that flares into a four-point sparkle */
 .star { width: var(--px); height: var(--px); background: var(--cream); box-shadow: 0 calc(-1 * var(--px)) var(--gold), 0 var(--px) var(--gold), calc(-1 * var(--px)) 0 var(--gold), var(--px) 0 var(--gold), 0 calc(-2 * var(--px)) #feebc766, 0 calc(2 * var(--px)) #feebc766, calc(-2 * var(--px)) 0 #feebc766, calc(2 * var(--px)) 0 #feebc766; animation: sparkle 3.8s ease-in-out infinite; }
@@ -65,6 +65,8 @@ small { display: block; font-size: 15px; line-height: 1.45; color: var(--cream);
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding: 18px max(4vw, 16px) 24px; }
 footer a { padding-block: 10px; text-underline-offset: 4px; }
 
+/* The stars and clouds come out as the page opens. A filter, so it stacks with the twinkling. */
+@keyframes nightfall { from { filter: opacity(0); } }
 @keyframes fire { to { background-position: 133.333% 0; } }
 @keyframes twinkle { to { opacity: .35; } }
 @keyframes sparkle { 0%, 55%, 100% { opacity: .15; scale: .4; } 75% { opacity: 1; scale: 1.15; } }
@@ -101,8 +103,8 @@ footer a { padding-block: 10px; text-underline-offset: 4px; }
 .rocket::before { content: ""; position: absolute; bottom: 100%; left: 0; border: 7.5px solid transparent; border-top: 0; border-bottom: 15px solid var(--coral); }
 .rocket::after { content: ""; position: absolute; top: 100%; left: 3px; width: 9px; height: 24px; background: linear-gradient(var(--gold), var(--coral), transparent); }
 @keyframes launch { to { translate: 12vw calc(-100vh - 200px); } }
-header .sky, header::before, main::before { transition: opacity 1.5s, filter 1.5s; }
-body.quiet header .sky, body.quiet header::before { opacity: .08; }
+header .sky, header::before, main::before { transition: filter 1.5s; }
+body.quiet header .sky, body.quiet header::before { filter: opacity(.08); }
 body.quiet main::before { filter: hue-rotate(220deg); }
 
-@media (prefers-reduced-motion: reduce) { .hearth, .logo, h1::before, header::before, header::after, main::before, .star, .cloud { animation: none; } .star { opacity: .6; scale: .6; } .cloud, .rocket { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hearth, .logo, h1::before, header::before, header::after, main::before, .star, .cloud, .sky { animation: none; } .star { opacity: .6; scale: .6; } .cloud, .rocket { display: none; } }
