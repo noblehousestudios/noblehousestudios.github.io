@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://noblehousestudios.github.io"><img src="img/share.jpg" alt="The Noble House Studios sign above a wooden shelf with four boxed games: Tame the Skies, Deep Well, Chaos Guardians and Cinder Reach" width="100%"></a>
+  <a href="https://noblehousestudios.github.io"><img src="img/share.jpg" alt="The Noble House Studios sign above a wooden shelf with four boxed games: Tame the Skies, Deepwell, Chaos Guardians and Cinder Reach" width="100%"></a>
 </p>
 
 <h2 align="center">Our games</h2>
@@ -15,8 +15,8 @@
       <p><sub>Free. The first load can take a minute.</sub></p>
     </td>
     <td width="33%" valign="top">
-      <h3>Deep Well</h3>
-      <p>A mining game seen in cross-section. Dig down, prop up your tunnels before they cave in, and keep the lights on.</p>
+      <h3>Deepwell</h3>
+      <p>A mining game seen in cross-section. Prop the roof, drain the water, watch your lamp for gas, and get the ore home.</p>
       <p><a href="https://noblehousestudios.itch.io/deep-well"><b>Play it in your browser</b></a></p>
       <p><sub>Free. Still an early prototype.</sub></p>
     </td>

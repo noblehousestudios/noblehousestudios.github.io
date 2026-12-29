@@ -21,20 +21,20 @@
   },
   {
     "slug": "deep-well",
-    "title": "Deep Well",
+    "title": "Deepwell",
     "url": "https://noblehousestudios.itch.io/deep-well",
-    "about": "A mining game seen in cross-section. Dig down, prop up your tunnels before they cave in, and keep the lights on.",
+    "about": "A mining game seen in cross-section. Prop the roof, drain the water, watch your lamp for gas, and get the ore home.",
     "note": "Free in your browser. Still an early prototype.",
     "box": {
-      "font": "Alfa Slab One", "lines": ["Deep Well"], "fill": "linear-gradient(#ffe9a8 8%, #ffb84d 48%, #d9541e 92%)", "edge": "#2a0f18",
+      "font": "Archivo Black", "logo": "logo.svg", "logoWidth": "100%",
       "paper": "#1d1626", "accent": "#ffb84d", "ink": "#fff1da", "shade": "#100b18",
       "focus": "50% 78%",
       "genre": "Mining and engineering",
-      "tagline": "Six layers of rock, one pick, and something old at the bottom.",
+      "tagline": "Six layers of rock, one miner, and something old at the bottom.",
       "headline": "Down is the easy part.",
-      "pitch": "The claim is yours, all the way down. Dig a shaft, prop the roof before it lands on you, and hang a lamp so you can see what is chewing on the last one. The rock gets stranger the deeper you go.",
-      "features": ["20 biomes from the Root Cellar to the Clockwork Vault", "Tunnels that cave in if you forget the timber", "Smelt ore, craft better picks, dig deeper", "Weather, nights and wildlife up top"],
-      "shots": ["Claim No. 3026, first morning", "A Cave Crawler, and why you carry lamps", "194 meters down in the Gas Seam", "Snow on the smelter"],
+      "pitch": "The claim is yours, all the way down. Tap the roof before you trust it, drain what floods, and watch your lamp: a blue flame means gas. Nothing down here is out to get you. It is only rock, water, air and heat, and they were here first.",
+      "features": ["Roofs that crack and come down if you skip the timber", "Water, gas and heat that move through the tunnels you dig", "Pumps, fans, coolers and hoists to get the ore home", "20 biomes from the Root Cellar to the Clockwork Vault"],
+      "shots": ["The props held. The rest did not", "Pump it dry, or go around", "A blue flame means gas", "Lava below, and one way across"],
       "needs": [["Computer", "Anything with a current web browser"], ["Controls", "Keyboard and mouse"], ["Saves", "Three slots, kept in your browser"], ["CD-ROM drive", "Not needed. Bring a lamp instead"]],
       "players": "1 miner"
     }

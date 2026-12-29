@@ -30,7 +30,7 @@ body { background: #888; font: 400 27px/1.3 Archivo; color: var(--ink); }
 .front .band { position: absolute; inset: 0 0 auto; height: 74px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; background: #0d0d10; border-bottom: 5px solid var(--accent); font: 700 31px Archivo; letter-spacing: .12em; text-transform: uppercase; color: #f4f1ea; }
 .front .band i { font-style: normal; font-weight: 400; letter-spacing: .06em; }
 .front .logo { position: absolute; top: 112px; left: 50px; right: 50px; }
-.front .logo img { width: 82%; margin: 14px auto 0; }
+.front .logo img { width: var(--logo-width, 82%); margin: 14px auto 0; }
 .front .tag { position: absolute; left: 60px; right: 60px; bottom: 218px; text-align: center; font: 700 47px/1.12 Archivo; text-wrap: balance; text-shadow: 0 2px 4px #000, 0 0 26px #000; }
 .front .foot { position: absolute; inset: auto 44px 38px; display: flex; align-items: flex-end; justify-content: space-between; }
 .house { display: block; }
@@ -70,7 +70,7 @@ body { background: #888; font: 400 27px/1.3 Archivo; color: var(--ink); }
 .spine { position: absolute; z-index: 2; left: 50%; top: 50%; width: 1500px; height: 300px; translate: -50% -50%; rotate: 90deg; display: flex; align-items: center; gap: 30px; padding: 0 44px 0 40px; }
 .spine .logo { flex: 1; font-size: var(--spine); line-height: 1; white-space: nowrap; }
 .spine .logo span { display: inline-block; }
-.spine .logo img { height: 200px; width: auto; margin: auto; }
+.spine .logo img { height: 200px; width: auto; max-width: 100%; object-fit: contain; margin: auto; }
 .spine > * { flex: none; }
 .spine .logo { flex: 1 1 0; }
 .up { rotate: -90deg; }
@@ -82,7 +82,7 @@ body { background: #888; font: 400 27px/1.3 Archivo; color: var(--ink); }
 .lid { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 50px; gap: 40px; }
 .lid .logo { font-size: 104px; white-space: nowrap; line-height: 1; }
 .lid .logo span { display: inline-block; }
-.lid .logo img { width: auto; height: 210px; }
+.lid .logo img { width: auto; height: 210px; max-width: 700px; object-fit: contain; }
 .bottom { background: var(--shade); }
 .bottom .lid p { flex: 1; font-size: 23px; line-height: 1.32; }
 </style>
@@ -97,7 +97,7 @@ function bars(word) {   // a made-up barcode, the same for the same game every t
 }
 window.fill = (g, number) => {
   const b = g.box, dir = `../boxes/${g.slug}/`, set = (k, v) => document.body.style.setProperty(k, v);
-  set("--cover", `url(${dir}cover.jpg)`); set("--font", `"${b.font}"`);
+  set("--cover", `url(${dir}cover.jpg)`); set("--font", `"${b.font}"`); if (b.logoWidth) set("--logo-width", b.logoWidth);
   for (const k of ["paper", "accent", "ink", "shade", "focus", "fill", "edge"]) if (b[k]) set(`--${k}`, b[k]);
   const words = (list) => list.map((t) => `<span data-t="${t}"><b>${t}</b></span>`).join("");
   const logo = (lines) => `<div class="logo">${b.logo ? `<img src="${dir}${b.logo}">` : words(lines)}</div>`;
