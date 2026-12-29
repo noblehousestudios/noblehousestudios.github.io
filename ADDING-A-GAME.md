@@ -18,7 +18,7 @@ Each game on the site is a cardboard box from about 1997, with artwork from now.
 | `slug`, `title`, `url` | Folder name, name, and where the Play button goes |
 | `about`, `note` | The text and the small print in the list under the shelf |
 | `box.font` | A font declared at the top of `art/box.html`. Add the file to `art/fonts` and its license to `LICENSES.txt` |
-| `box.lines`, `fill`, `edge` | The title as it breaks on the front, its gradient and its outline. Or `logo` with the name of a drawing |
+| `box.lines`, `fill`, `edge` | The title as it breaks on the front, its gradient and its outline. Or `logo` with the name of a drawing, and `logoWidth` for its width on the front |
 | `box.paper`, `shade`, `accent`, `ink` | Card color, its darker end, the trim, and the text |
 | `box.focus` | Which part of the cover shows on the spines |
 | `box.genre`, `tagline`, `headline`, `pitch` | Front corner, front line, back headline, back text |

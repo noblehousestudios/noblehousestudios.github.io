@@ -1,4 +1,5 @@
-"""Deep Well: a claim in cross-section. The miner has a lamp and a rope platform; something at the bottom has its lights on."""
+"""Deepwell: a working mine in cross-section. The miner rides the hoist home with a load of ore. Off the shaft, a roof
+comes down behind its posts, a flooded chamber drains, a fan clears gas that turns a lamp blue, and lava heats the rock."""
 from studio import *
 from mathutils import noise as mn
 
@@ -17,9 +18,12 @@ def soil(z):
     return srgb(next(h for d, h in LAYERS if z >= d))
 
 # Rooms cut into the rock: centre, half width, half height.
-ROOMS = [((-7.6, -3.4), 3.4, 1.5), ((7.6, -5.4), 3.3, 1.7), ((-7.6, -10.6), 3.6, 2.1), ((7.6, -12.6), 3.5, 2.1), ((0, -18.8), 7.4, 4.3)]
+ROOMS = [((7.6, -5.4), 3.5, 1.9), ((7.6, -13.2), 3.7, 2.0), ((0, -18.8), 7.4, 4.3)]
+DRIFTS = [(-12, -3, -5, -2), (-12, -3, -12, -8)]       # left, right, floor, roof: dug square, as a miner would
 def hollow(x, z):
     if abs(x) < 3.3 and z > -19:
+        return True
+    if any(a <= x <= b and lo < z < hi for a, b, lo, hi in DRIFTS):
         return True
     n = mn.noise(Vector((x * .45, z * .45, 3))) * .55
     return any(((x - cx) / a) ** 2 + ((z - cz) / b) ** 2 < 1 + n for (cx, cz), a, b in ROOMS)
@@ -101,11 +105,14 @@ for x0, w, h in ((-7.6, 1.9, 1.9), (7.8, 1.4, 1.6)):
     me = bpy.data.meshes.new("roof"); q, r = w + .5, 1.3; me.from_pydata([(-q, -1.7, 0), (q, -1.7, 0), (0, -1.7, r), (-q, 1.7, 0), (q, 1.7, 0), (0, 1.7, r)], [], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2), (0, 3, 4, 1)])
     me.materials.append(iron); put(bpy.data.objects.new("roof", me)).location = (x0, 2.2, h)
     bpy.ops.mesh.primitive_plane_add(size=.8, location=(x0 + .6, .86, h * .5), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(lamp_glass)
-pine = matte("pine", srgb("1f3b34"), .9)
-for x in (-11.5, -10.4, -4.7, 5.3, 10.6, 11.6, -13):
-    h = random.uniform(2.6, 5); y = random.uniform(3, 7)
-    for k in range(4):
-        bpy.ops.mesh.primitive_cone_add(vertices=7, radius1=1.15 - k * .24, radius2=.05, depth=h * .42, location=(x, y, h * (.3 + k * .22))); bpy.context.object.data.materials.append(pine)
+# Block trees, as they grow in the game
+leaf, bark = matte("leaf", srgb("2f6b36"), .9), matte("bark", srgb("4a2f28"), .9)
+for x in (-11.6, -10.3, -4.6, 5.0, 10.7, 12.0, -13.2):
+    h = random.uniform(2.0, 3.6); y = random.uniform(3, 6)
+    beam((x, y, 0), (x, y, h), .34, bark)
+    for a, b in ((-.5, 0), (.5, 0), (-.5, 1), (.5, 1)):
+        for d in (-.5, .5):
+            bpy.ops.mesh.primitive_cube_add(size=.97, location=(x + a, y + d, h + .3 + b)); bpy.context.object.data.materials.append(leaf)
 
 # Sky: a banded sunset with mountains.
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 60, 12), rotation=(math.pi / 2, 0, 0)); o = bpy.context.object; o.scale = (120, 60, 1)
@@ -137,32 +144,74 @@ for o in body:
         shader(mat).inputs["Roughness"].default_value = .75
 # and his pick, over the shoulder
 beam((-1.5, -.2, Z + 1.6), (-.7, .1, Z + 4.3), .11); beam((-1.5, .1, Z + 4.05), (-.75, .1, Z + 4.35), .2, iron); beam((-.75, .1, Z + 4.35), (.05, .1, Z + 4.15), .2, iron)
-lamp(1.75, -.1, Z + 2.2, 170); beam((1.75, -.1, Z + 2.7), (.5, .2, Z + 2.8), .09, iron)
+# and the ore, going home
+tub = matte("tub", srgb("5a6988"), .45, .5); grit(tub, 5, .3, rough=(.3, .7))
+beam((1.65, -.2, Z + .1), (1.65, -.2, Z + 1.5), 1.6, tub); beam((.8, -.2, Z + 1.5), (2.5, -.2, Z + 1.5), .16, brass).scale.y = 1.72
+for _ in range(34):
+    block(1.65 + random.gauss(0, .36), -.3 + random.gauss(0, .3), Z + 1.55 + random.uniform(0, .6), mesh=nugget[random.choice(("copper", "copper", "gold", "teal"))], size=random.uniform(.22, .42))
+light("SPOT", (.4, -5, Z + 4), 260, (1, .75, .45), .3, to=(1.4, 0, Z + 1.6), spot=.5)
+lamp(1.9, .2, Z + 3.4, 170); beam((1.9, .2, Z + 3.9), (3.1, .2, Z + 3.9), .09, iron)
 light("SPOT", (.1, -1.6, Z + 5.2), 500, (1, .85, .6), .1, to=(.8, 2, Z - 11), spot=.9)
 light("AREA", (-3, -9, Z + 5), 150, (1, .75, .5), 2, to=(0, 1, Z + 1.5))
 
-for x, z in ((-6.4, -2.7), (-9.2, -3.0), (6.4, -4.5), (9.2, -4.8)):
-    lamp(x, 1.6, z)
-for x, z in ((-5.4, -3.4), (-8.0, -3.4), (5.6, -5.4), (8.2, -5.4)):
-    beam((x, .6, z - 1.2), (x, .6, z + 1.6), .26); beam((x - .8, .6, z + 1.6), (x + .8, .6, z + 1.6), .24)
-# a loaded cart
-beam((-8.4, .8, -4.2), (-6.2, .8, -4.2), .9, iron)
-for _ in range(26):
-    block(random.uniform(-8.2, -6.4), random.uniform(.5, 1.1), random.uniform(-3.75, -3.35), mesh=nugget["copper"], size=random.uniform(.2, .42))
-# Glowcaps
-cap, stem = matte("cap", srgb("1f9c90"), .5, glow=(.04, 1, .75), power=.35), matte("stem", srgb("c7dcd0"), .8)
-for x, h, r in ((-9.8, 2.2, 1.0), (-8.3, 1.4, .7), (-6.6, 2.6, 1.2), (-5.2, 1.0, .5), (-10.7, 1.0, .5)):
-    y = random.uniform(.8, 2.6); z = -12.5
-    bpy.ops.mesh.primitive_cylinder_add(vertices=9, radius=r * .22, depth=h, location=(x, y, z + h / 2)); bpy.context.object.data.materials.append(stem)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=11, ring_count=7, radius=r, location=(x, y, z + h)); o = bpy.context.object; o.scale.z = .55; o.data.materials.append(cap)
-light("POINT", (-7.6, .2, -10.2), 520, (.1, 1, .8), .8)
-# Crystals
-crystal = matte("crystal", srgb("a884f3"), .1, glow=(.4, .1, 1), power=.3)
-for _ in range(26):
-    x = random.uniform(4.8, 10.6); top = random.random() < .35
-    h = random.uniform(.8, 2.6); z = -10.7 if top else -14.6
-    bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=.3, radius2=.05, depth=h, location=(x, random.uniform(1, 3.4), z + (-h / 2 if top else h / 2)), rotation=(random.uniform(-.4, .4) + (math.pi if top else 0), random.uniform(-.5, .5), 0)); bpy.context.object.data.materials.append(crystal)
-light("POINT", (7.6, .2, -12.6), 620, (.5, .2, 1), .8)
+# Off the shaft, top left: the posts hold, and the bare roof behind them does not.
+lamp(-5.0, 1.4, -2.9)
+for x in (-4.2, -6.6):
+    beam((x, .4, -5), (x, .4, -2.25), .34); beam((x - .95, .4, -2.1), (x + .95, .4, -2.1), .3)
+def rock(x, y, z, size, color=srgb("a4562f")):
+    o = block(x, y, z, tuple(v * random.uniform(.6, 1.1) for v in color), size=size)
+    o.rotation_euler = [random.uniform(0, 3) for _ in range(3)]
+for k in range(60):          # what has landed, heaped against the far wall
+    x = -11.4 + 3.4 * random.random() ** 1.3
+    rock(x, random.uniform(-.3, 3), -4.75 + random.random() * max(.1, (-8.2 - x) * .75), random.uniform(.45, .95), srgb("b8683a"))
+for k in range(16):          # and what is on its way
+    rock(random.uniform(-10.8, -7.9), random.uniform(-.2, 2), random.uniform(-3.7, -1.9), random.uniform(.3, .75), srgb("b8683a"))
+light("POINT", (-7.6, .2, -2.7), 260, (1, .5, .2), .25)
+haze((4.4, 3, 2.6), (-9.8, 1.6, -3.6), .07, (1, .72, .5), .2)
+
+# Top right: a flooded chamber, broken open and running out down the shaft.
+water = matte("water", srgb("2ce8f5"), .06, glow=(.01, .38, .5), power=.55); shader(water).inputs["Alpha"].default_value = .62
+def pool(x0, x1, z0, z1, y0=-.12, y1=4):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)); o = bpy.context.object
+    o.scale = (x1 - x0, y1 - y0, z1 - z0); o.data.materials.append(water)
+pool(4.4, 11, -7.4, -5.35); pool(3.0, 4.5, -5.95, -5.6, .1, 1.5)
+foam = matte("foam", (.75, .97, 1), .4, glow=(.3, .85, 1), power=.7)
+for k in range(16):          # the fall is strands, thinner as it goes
+    x, y = 2.95 - k * .035 + random.uniform(-.06, .06), .1 + k * .1
+    beam((x, y, -5.7), (x - .28, y, random.uniform(-14.5, -11)), random.uniform(.05, .14), water if k % 3 else foam)
+sparks(110, lambda: (2.7 + random.gauss(0, .22), random.uniform(-.2, 1.7), random.uniform(-15, -5.6)), (.4, .9, 1), 1.4, (.02, .06))
+light("POINT", (7.6, 1.2, -6.4), 420, (.1, .8, 1), .6); light("POINT", (2.4, -.6, -7.4), 60, (.2, .8, 1), .4)
+lamp(9.4, 1.4, -4.4, 90)
+
+# Bottom left: gas. The lamp burns blue, and a fan blows good air in through its duct.
+tin = matte("tin", srgb("8b9bb4"), .35, .85); grit(tin, 7, .15, rough=(.25, .5))
+def pipe(a, b, r, mat=tin):
+    a, b = Vector(a), Vector(b)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=r, depth=(b - a).length, location=(a + b) / 2); o = bpy.context.object
+    o.rotation_euler = (b - a).to_track_quat("Z", "Y").to_euler(); o.data.materials.append(mat)
+pipe((-10.8, 1.2, -8.9), (-5.2, 1.2, -8.9), .36)
+for x in (-10.8, -9.4, -8.0, -6.6, -5.2):
+    pipe((x - .07, 1.2, -8.9), (x + .07, 1.2, -8.9), .43, iron)
+pipe((-5.2, 1.2, -8.9), (-4.5, 1.2, -8.9), .8, brass); pipe((-4.52, 1.2, -8.9), (-4.44, 1.2, -8.9), .68, iron)
+for k in range(6):
+    a = k * math.pi / 3; beam((-4.4, 1.2, -8.9), (-4.3, 1.2 + .62 * math.cos(a), -8.9 + .62 * math.sin(a)), .17, tin)
+flame = matte("blue flame", (0, 0, 0), glow=(.0, .12, 1), power=1.8)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=.24, location=(-7.6, .3, -11.35)); o = bpy.context.object; o.scale.z = 1.7; o.data.materials.append(flame)
+pipe((-7.6, .3, -12.2), (-7.6, .3, -11.75), .3, brass); pipe((-7.6, .3, -10.85), (-7.6, .3, -10.7), .3, brass)
+for a in (.4, 2.5, 3.8, 5.9):
+    beam((-7.6 + .27 * math.cos(a), .3 + .27 * math.sin(a), -11.8), (-7.6 + .27 * math.cos(a), .3 + .27 * math.sin(a), -10.8), .045, brass)
+light("POINT", (-7.6, -.3, -11.2), 460, (.1, .32, 1), .4); light("POINT", (-9.6, 1.2, -10.6), 120, (.12, .3, 1), .6)
+sparks(60, lambda: (random.uniform(-11, -4.6), random.uniform(-.2, 2.5), random.uniform(-12, -9.8)), (.2, .5, 1), 3, (.012, .035))
+
+# Bottom right: lava, and the heat that comes off it.
+lava = matte("lava", (0, 0, 0), glow=(1, .2, .01), power=2.2); crust = matte("crust", (.05, .01, .005), .8, glow=(1, .07, .002), power=.35)
+slab = cube.data.copy(); slab.materials.clear(); slab.materials.append(crust)
+for k in range(8):
+    for d in range(4):
+        block(4.7 + k * .86, d * .9 + .1, -14.98 + random.uniform(-.2, .14), mesh=slab, size=.86)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(7.7, 1.8, -14.62)); o = bpy.context.object; o.scale = (7, 4, 1); o.data.materials.append(lava)
+light("POINT", (7.7, .3, -13.2), 420, (1, .24, .04), .9)
+sparks(70, lambda: (random.uniform(4.8, 10.6), random.uniform(-.2, 2.5), -14.5 + 3 * random.random() ** 2), (1, .35, .06), 9, (.015, .05))
 
 # The Core Vault: a door that is a machine, and awake.
 V = Vector((0, 3.2, -18.6))
