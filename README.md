@@ -34,6 +34,18 @@
       <p><a href="https://noblehousestudios.itch.io/cinder-reach"><b>Play it in your browser</b></a></p>
       <p><sub>Free, on desktop. An early build of the first act.</sub></p>
     </td>
+    <td width="33%" valign="top">
+      <h3>Ground Up</h3>
+      <p>Check the five-day forecast. Shape a hillside, slow the runoff and give your first patch of grass a chance to take root.</p>
+      <p><a href="https://noblehousestudios.itch.io/ground-up"><b>Play it in your browser</b></a></p>
+      <p><sub>Free in your desktop browser. Work in progress.</sub></p>
+    </td>
+    <td width="33%" valign="top">
+      <h3>Scrying</h3>
+      <p>An unsigned letter asks you to meet someone at the pond. Walk your old village twenty years apart and piece together who used to meet you there.</p>
+      <p><a href="https://noblehousestudios.itch.io/scrying"><b>Play it in your browser</b></a></p>
+      <p><sub>Free in your desktop browser. Work in progress.</sub></p>
+    </td>
   </tr>
 </table>
 

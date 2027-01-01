@@ -78,5 +78,115 @@
       "needs": [["Computer", "A desktop with a current web browser"], ["Controls", "Keyboard and mouse. No phones"], ["Modem", "The first load is about 40 MB. At 56k, go to dinner"], ["CD-ROM drive", "Not needed. Mind the fuel gauge"]],
       "players": "1 captain"
     }
+  },
+  {
+    "slug": "ground-up",
+    "title": "Ground Up",
+    "about": "Check the five-day forecast. Shape a hillside, slow the runoff and give your first patch of grass a chance to take root.",
+    "box": {
+      "font": "Alfa Slab One",
+      "lines": [
+        "Ground Up"
+      ],
+      "fill": "linear-gradient(#fffbd0, #ffbe4b)",
+      "edge": "#19361c",
+      "paper": "#17372c",
+      "accent": "#ffd566",
+      "ink": "#fffae6",
+      "shade": "#091e19",
+      "focus": "52% 58%",
+      "genre": "Land restoration",
+      "tagline": "Make the rain stay.",
+      "headline": "A bare hill. A handful of seed. Here comes the rain.",
+      "pitch": "Read the forecast and walk the slope. A berm can hold water long enough for grass to grow. Get it wrong and the next downpour might carry the whole thing downhill.",
+      "features": [
+        "Cut and fill a terraced hillside",
+        "Build berms and dig basins",
+        "Layer seed and mulch",
+        "Track supplies in the ledger"
+      ],
+      "shots": [
+        "Field sketch 1 • Rainfall",
+        "Field sketch 2 • A berm",
+        "Field sketch 3 • Seed and mulch",
+        "Field sketch 4 • Tree cover"
+      ],
+      "needs": [
+        [
+          "Computer",
+          "Desktop with a modern browser"
+        ],
+        [
+          "Controls",
+          "Keyboard and mouse"
+        ],
+        [
+          "Forecast",
+          "Five days ahead"
+        ],
+        [
+          "Tools",
+          "Leave your shovel in the shed"
+        ]
+      ],
+      "players": "1 player"
+    },
+    "url": "https://noblehousestudios.itch.io/ground-up",
+    "note": "Free in your desktop browser. Work in progress."
+  },
+  {
+    "slug": "scrying",
+    "title": "Scrying",
+    "about": "An unsigned letter asks you to meet someone at the pond. Walk your old village twenty years apart and piece together who used to meet you there.",
+    "box": {
+      "font": "New Rocker",
+      "lines": [
+        "Scrying"
+      ],
+      "fill": "linear-gradient(#fffce7,#ffd390)",
+      "edge": "#272038",
+      "paper": "#29253d",
+      "accent": "#ffcb88",
+      "ink": "#fff3da",
+      "shade": "#141827",
+      "focus": "50% 64%",
+      "genre": "Interactive fiction",
+      "tagline": "Meet me at the pond.",
+      "headline": "They remember your old phone number.",
+      "pitch": "You know the handwriting. You can’t place the person. The bus leaves you in the village where you grew up, with an afternoon to spare before you’re due at the pond.",
+      "features": [
+        "Slip twenty years into the past",
+        "Follow the sound of a piano",
+        "Race paper boats down the creek",
+        "Decide where to take the letter at dusk"
+      ],
+      "shots": [
+        "Off the bus",
+        "Main Street",
+        "The hillside",
+        "Twenty years earlier"
+      ],
+      "needs": [
+        [
+          "Computer",
+          "Desktop with a modern browser"
+        ],
+        [
+          "Movement",
+          "WASD or arrow keys"
+        ],
+        [
+          "Look closer",
+          "E"
+        ],
+        [
+          "Twenty years ago",
+          "Space bar"
+        ]
+      ],
+      "players": "1 player"
+    },
+    "url": "https://noblehousestudios.itch.io/scrying",
+    "note": "Free in your desktop browser. Work in progress."
   }
 ]
